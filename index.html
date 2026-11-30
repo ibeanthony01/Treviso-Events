@@ -33,7 +33,7 @@
       <p id="eyebrow" class="mb-3 text-sm font-bold uppercase tracking-[.2em] text-emerald-800">Villorba · Treviso</p>
       <h1 id="hero-title" class="max-w-3xl text-4xl font-black tracking-tight sm:text-6xl">Tutti gli eventi al Palaverde</h1>
       <p id="hero-copy" class="mt-5 max-w-2xl text-lg leading-8 text-stone-600">Basket, volley e concerti: trova il prossimo appuntamento, acquista i biglietti e pianifica la visita.</p>
-      <a id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=45.6946,12.2571" class="mt-6 inline-flex font-semibold text-emerald-900 underline decoration-amber-500 decoration-2 underline-offset-4" target="_blank" rel="noopener">Via Guglielmo Marconi 10, Villorba · Indicazioni →</a>
+      <a id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=45.72421,12.26254" class="mt-6 inline-flex font-semibold text-emerald-900 underline decoration-amber-500 decoration-2 underline-offset-4" target="_blank" rel="noopener">Via Guglielmo Marconi 10, Villorba · Indicazioni →</a>
     </section>
     <div class="ad-placeholder launch-hidden mb-8 flex items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white text-xs text-stone-400" aria-label="Spazio pubblicitario" data-ad-slot="top">Spazio pubblicitario</div>
     <section aria-labelledby="events-heading">
@@ -105,7 +105,7 @@
     const eventMapUrl = event => {
       const hasCoordinates=event.lat!==undefined&&event.lat!==null&&event.lon!==undefined&&event.lon!==null;
       const lat=hasCoordinates?Number(event.lat):NaN,lon=hasCoordinates?Number(event.lon):NaN;
-      const query=Number.isFinite(lat)&&Number.isFinite(lon)?`${lat},${lon}`:'45.6946,12.2571';
+      const query=Number.isFinite(lat)&&Number.isFinite(lon)?`${lat},${lon}`:'45.72421,12.26254';
       return `https://www.google.com/maps/search/?api=1&query=${query}`;
     };
     const affiliateUrl = (obj, event) => {
