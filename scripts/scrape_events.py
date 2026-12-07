@@ -16,8 +16,40 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "scripts/sources.json").read_text(encoding="utf-8"))
-VENUE = json.loads((ROOT / "venue.json").read_text(encoding="utf-8"))["venue"]
+VENUE_DATA = json.loads((ROOT / "venue.json").read_text(encoding="utf-8"))
+DEFAULT_VENUE = VENUE_DATA["venue"]
+VENUES = VENUE_DATA.get("venues", {"palaverde": DEFAULT_VENUE})
 ROME = ZoneInfo("Europe/Rome")
+
+ITALIAN_MONTHS = {
+    "gen": 1, "gennaio": 1,
+    "feb": 2, "febbraio": 2,
+    "mar": 3, "marzo": 3,
+    "apr": 4, "aprile": 4,
+    "mag": 5, "maggio": 5,
+    "giu": 6, "giugno": 6,
+    "lug": 7, "luglio": 7,
+    "ago": 8, "agosto": 8,
+    "set": 9, "settembre": 9,
+    "ott": 10, "ottobre": 10,
+    "nov": 11, "novembre": 11,
+    "dic": 12, "dicembre": 12,
+}
+
+
+def get_venue(venue_id="palaverde"):
+    return VENUES.get(venue_id, DEFAULT_VENUE)
+
+
+def venue_fields(venue_id="palaverde"):
+    v = get_venue(venue_id)
+    return {
+        "venueId": venue_id,
+        "venue": v["name"],
+        "location": f"{v['city']}, {v['province']}",
+        "latitude": v.get("latitude"),
+        "longitude": v.get("longitude"),
+    }
 
 
 def flatten(value):
@@ -118,15 +150,13 @@ def extract_trevisobasket(page, source):
     today = datetime.now(ROME).date()
     records = []
     home_prefix = "Nutribullet Treviso Basket vs "
+    v_fields = venue_fields(source.get("venueId", "palaverde"))
 
-    # Matchups are rendered as headings, with date/round and time in their nearby
-    # match card. Use the smallest ancestor containing both the matchup and date.
     for heading in soup.find_all(["h2", "h3", "h4", "h5"]):
         matchup = re.sub(r"\s+", " ", heading.get_text(" ", strip=True)).strip()
         if not matchup.startswith(home_prefix):
             continue
 
-        context = heading
         context_text = matchup
         for parent in heading.parents:
             if parent.name in {"body", "html"}:
@@ -135,7 +165,7 @@ def extract_trevisobasket(page, source):
             if len(candidate) > 1200:
                 break
             if event_date(candidate):
-                context, context_text = parent, candidate
+                context_text = candidate
                 break
 
         day = event_date(context_text)
@@ -157,8 +187,7 @@ def extract_trevisobasket(page, source):
             "startDate": local_start(day, kickoff),
             "description": round_label,
             "category": "basket",
-            "venue": VENUE["name"],
-            "location": f"{VENUE['city']}, {VENUE['province']}",
+            **v_fields,
             "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
             "sourceUrl": source["url"],
         })
@@ -170,6 +199,8 @@ def extract_imoco(page, source):
     today = datetime.now(ROME).date()
     records = []
     home_prefix = "prosecco doc a.carraro imoco volley vs"
+    v_fields = venue_fields(source.get("venueId", "palaverde"))
+
     for headers, row in table_rows(soup, ["data", "partita", "risultati", "competizione"]):
         date_text = column(row, headers, "data", fallback=0)
         match = column(row, headers, "partita", fallback=1)
@@ -179,7 +210,6 @@ def extract_imoco(page, source):
         match_normalized = normalized(match)
         if not match_normalized.startswith(home_prefix) or not upcoming(day, today):
             continue
-        # The club's neutral-site notation appears after the opponent (for example, "(Bari, ore 18.00)").
         if re.search(r"\(\s*(?!ore\b)[^)]*[A-Za-zÀ-ÿ]", match, flags=re.IGNORECASE):
             continue
         time_match = re.search(r"\b(\d{1,2}):(\d{2})\b", result)
@@ -197,9 +227,148 @@ def extract_imoco(page, source):
             "startDate": local_start(day, kickoff),
             "description": competition,
             "category": "volley",
-            "venue": VENUE["name"],
-            "location": f"{VENUE['city']}, {VENUE['province']}",
+            **v_fields,
             "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+            "sourceUrl": source["url"],
+        })
+    return records
+
+
+def extract_benettonrugby(page, source):
+    """Read Stadio Monigo home matches from Benetton Rugby's Prima Squadra calendar."""
+    soup = BeautifulSoup(page, "html.parser")
+    today = datetime.now(ROME).date()
+    records = []
+    v_fields = venue_fields(source.get("venueId", "monigo"))
+
+    current_year = today.year
+    current_month = today.month
+    seen = set()
+
+    for node in soup.find_all(["h1", "h2", "h3", "h4", "div", "li", "article"]):
+        text = re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
+        if not text:
+            continue
+
+        if len(text) <= 30:
+            m_header = re.fullmatch(r"([A-Za-zÀ-ÿ]+)\s+(20\d{2})", text)
+            if m_header:
+                m_num = ITALIAN_MONTHS.get(normalized(m_header.group(1)))
+                if m_num:
+                    current_month = m_num
+                    current_year = int(m_header.group(2))
+                    continue
+
+        if len(text) > 450 or "stadio monigo" not in text.lower():
+            continue
+        vs_match = re.search(
+            r"Benetton Rugby\s+vs\s+(?:[A-Z]{2,4}\s+)?([A-Za-z0-9À-ÿ' .&-]+?)(?:\s+(?:Hospitality|Acquista|Biglietti|\d{1,2}\s*-\s*\d{1,2})|$)",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if not vs_match:
+            continue
+        date_match = re.search(r"\b(\d{1,2})\s+([A-Za-zÀ-ÿ]{3,10})\b", text)
+        if not date_match:
+            continue
+        day_num = int(date_match.group(1))
+        month_num = ITALIAN_MONTHS.get(normalized(date_match.group(2)))
+        if not month_num:
+            continue
+
+        year_num = current_year
+        if month_num < current_month and (current_month - month_num) >= 6:
+            year_num += 1
+        try:
+            day = date(year_num, month_num, day_num)
+        except ValueError:
+            continue
+        if not upcoming(day, today):
+            continue
+
+        away = vs_match.group(1).strip(" -–|·")
+        if not away or normalized(away).startswith("benetton"):
+            continue
+        kickoff = kickoff_time(text, "18:30")
+        comp_match = re.search(
+            r"(United Rugby Championship|EPCR CHALLENGE CUP|Amichevole|URC)",
+            text,
+            flags=re.IGNORECASE,
+        )
+        competition = comp_match.group(1).title() if comp_match else "Rugby"
+        if "epcr" in competition.lower():
+            competition = "EPCR Challenge Cup"
+
+        dedup_key = (day.isoformat(), normalized(away))
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+
+        records.append({
+            "title": f"Benetton Rugby vs {away}",
+            "startDate": local_start(day, kickoff),
+            "description": competition,
+            "category": "rugby",
+            **v_fields,
+            "ticketUrl": "https://benettonrugby.it/tickets/biglietti-partite/",
+            "sourceUrl": source["url"],
+        })
+    return records
+
+
+def extract_trevisofbc(page, source):
+    """Read Stadio Omobono Tenni home matches from Treviso FBC's Serie C calendar."""
+    soup = BeautifulSoup(page, "html.parser")
+    today = datetime.now(ROME).date()
+    records = []
+    v_fields = venue_fields(source.get("venueId", "tenni"))
+    seen = set()
+
+    for row in soup.find_all("tr"):
+        cells = [cell_text(c) for c in row.find_all(["th", "td"])]
+        if len(cells) < 3:
+            continue
+        row_text = " | ".join(cells)
+        dm_match = re.search(r"\b(\d{2})/(\d{2})(?:/(\d{4}))?\b", row_text)
+        if not dm_match:
+            continue
+        day_num, month_num = int(dm_match.group(1)), int(dm_match.group(2))
+        if dm_match.group(3):
+            year_num = int(dm_match.group(3))
+        else:
+            year_num = today.year + 1 if (today.month >= 7 and month_num <= 6) else today.year
+            if today.month <= 6 and month_num >= 7:
+                year_num = today.year - 1
+        try:
+            day = date(year_num, month_num, day_num)
+        except ValueError:
+            continue
+        if not upcoming(day, today):
+            continue
+
+        teams = [c.strip(" -–|") for c in cells if re.search(r"[A-Za-zÀ-ÿ]{3,}", c) and "info" not in c.lower() and not re.search(r"\d{2}/\d{2}", c)]
+        if len(teams) < 2:
+            continue
+        home_team, away_team = teams[0], teams[1]
+        if normalized(home_team) != "treviso":
+            continue
+
+        round_num = next((c.strip() for c in cells if re.fullmatch(r"\d{1,2}", c.strip())), "")
+        description = f"Serie C · {round_num}° Giornata" if round_num else "Serie C"
+        kickoff = kickoff_time(row_text, "14:30")
+
+        dedup_key = (day.isoformat(), normalized(away_team))
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+
+        records.append({
+            "title": f"Treviso FBC vs {away_team}",
+            "startDate": local_start(day, kickoff),
+            "description": description,
+            "category": "calcio",
+            **v_fields,
+            "ticketUrl": "https://trevisocalcio.tv/biglietteria-e-accrediti/",
             "sourceUrl": source["url"],
         })
     return records
@@ -208,6 +377,7 @@ def extract_imoco(page, source):
 def extract_jsonld(page, source):
     soup = BeautifulSoup(page, "html.parser")
     records = []
+    v_fields = venue_fields(source.get("venueId", "palaverde"))
     for tag in soup.select('script[type="application/ld+json"]'):
         try:
             data = json.loads(tag.string or tag.get_text())
@@ -235,8 +405,9 @@ def extract_jsonld(page, source):
                 "endDate": obj.get("endDate"),
                 "description": obj.get("description", ""),
                 "category": source.get("category", "concert"),
-                "venue": loc_name or VENUE["name"],
-                "location": addr_text,
+                **v_fields,
+                "venue": loc_name or v_fields["venue"],
+                "location": addr_text or v_fields["location"],
                 "ticketUrl": offers.get("url") or obj.get("url") or source["url"],
                 "sourceUrl": obj.get("url") or source["url"],
             })
@@ -248,6 +419,8 @@ def extract(page, source):
     parsers = {
         "trevisobasket": extract_trevisobasket,
         "imoco": extract_imoco,
+        "benettonrugby": extract_benettonrugby,
+        "trevisofbc": extract_trevisofbc,
         "jsonld": extract_jsonld,
     }
     if parser not in parsers:
@@ -259,7 +432,13 @@ def fetch_source(source):
     url = source["url"]
     if not urlparse(url).scheme.startswith("http"):
         raise ValueError(f"Not an HTTP(S) URL: {url}")
-    req = Request(url, headers={"User-Agent": "PalaverdeEventCalendar/1.0 (public event calendar; contact site owner)"})
+    req = Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; TrevisoEventCalendar/1.0; +https://github.com)",
+            "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
+        },
+    )
     with urlopen(req, timeout=25) as response:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status} for {url}")
@@ -280,16 +459,29 @@ def ics_date(value):
 
 
 def write_ics(events):
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Palaverde Eventi//IT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Treviso Sport Eventi//IT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"]
     for event in events:
         title = title_text(event["title"])
-        uid = re.sub(r"[^a-zA-Z0-9]+", "-", title).strip("-").lower() + "-" + event["startDate"][:10] + "@palaverde-calendar"
+        v = get_venue(event.get("venueId", "palaverde"))
+        uid = re.sub(r"[^a-zA-Z0-9]+", "-", title).strip("-").lower() + "-" + event["startDate"][:10] + "@treviso-eventi"
         start_property = "DTSTART;VALUE=DATE" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", event["startDate"]) else "DTSTART"
-        lines += ["BEGIN:VEVENT", f"UID:{ics_escape(uid)}", f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}", f"{start_property}:{ics_date(event['startDate'])}"]
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{ics_escape(uid)}",
+            f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+            f"{start_property}:{ics_date(event['startDate'])}",
+        ]
         if event.get("endDate"):
             end_property = "DTEND;VALUE=DATE" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", event["endDate"]) else "DTEND"
             lines.append(f"{end_property}:{ics_date(event['endDate'])}")
-        lines += [f"SUMMARY:{ics_escape(title)}", f"LOCATION:{ics_escape(VENUE['name'] + ', ' + VENUE['address'] + ', ' + VENUE['city'])}", f"DESCRIPTION:{ics_escape(title_text(event.get('description', '')))}", f"URL:{ics_escape(event.get('ticketUrl', ''))}", "END:VEVENT"]
+        loc_str = f"{event.get('venue', v['name'])}, {v['address']}, {v['city']}"
+        lines += [
+            f"SUMMARY:{ics_escape(title)}",
+            f"LOCATION:{ics_escape(loc_str)}",
+            f"DESCRIPTION:{ics_escape(title_text(event.get('description', '')))}",
+            f"URL:{ics_escape(event.get('ticketUrl', ''))}",
+            "END:VEVENT",
+        ]
     lines.append("END:VCALENDAR")
     return "\r\n".join(lines) + "\r\n"
 
@@ -339,13 +531,16 @@ def load_manual_events():
         if start.astimezone(ROME).date() < today:
             continue
 
+        v_id = item.get("venueId", "palaverde")
+        v_fields = venue_fields(v_id)
         event = {
             "title": title,
             "startDate": start_value.strip(),
             "description": item.get("description", ""),
             "category": item.get("category", "concert"),
-            "venue": item.get("venue", VENUE["name"]),
-            "location": item.get("location", f"{VENUE['city']}, {VENUE['province']}"),
+            **v_fields,
+            "venue": item.get("venue", v_fields["venue"]),
+            "location": item.get("location", v_fields["location"]),
             "ticketUrl": item.get("ticketUrl", ""),
             "sourceUrl": item.get("sourceUrl", "manual"),
         }
@@ -366,8 +561,7 @@ def main():
         except Exception as exc:
             failures.append(f"{source['name']}: {exc}")
             print(f"Warning: {failures[-1]}", file=sys.stderr)
-    # Scraped duplicates are collapsed first; manual versions then take precedence
-    # for a matching title/start time so later scraping cannot erase editorial data.
+
     unique = {}
     for event in results:
         key = event_key(event)
