@@ -241,7 +241,6 @@ def extract_benettonrugby(page, source):
     records = []
     v_fields = venue_fields(source.get("venueId", "monigo"))
 
-    # Track current month/year section headings (e.g., "Dicembre 2026", "Gennaio 2027")
     current_year = today.year
     current_month = today.month
     seen = set()
@@ -251,7 +250,6 @@ def extract_benettonrugby(page, source):
         if not text:
             continue
 
-        # Detect month/year section header
         if len(text) <= 30:
             m_header = re.fullmatch(r"([A-Za-zÀ-ÿ]+)\s+(20\d{2})", text)
             if m_header:
@@ -261,7 +259,6 @@ def extract_benettonrugby(page, source):
                     current_year = int(m_header.group(2))
                     continue
 
-        # Match individual fixture blocks containing "Stadio Monigo" and "Benetton Rugby vs <Opponent>"
         if len(text) > 450 or "stadio monigo" not in text.lower():
             continue
         vs_match = re.search(
@@ -332,7 +329,6 @@ def extract_trevisofbc(page, source):
         if len(cells) < 3:
             continue
         row_text = " | ".join(cells)
-        # Match DD/MM date format used in Tuttocampo team calendar
         dm_match = re.search(r"\b(\d{2})/(\d{2})(?:/(\d{4}))?\b", row_text)
         if not dm_match:
             continue
@@ -340,7 +336,6 @@ def extract_trevisofbc(page, source):
         if dm_match.group(3):
             year_num = int(dm_match.group(3))
         else:
-            # Season spans Aug-Dec (current/previous year) and Jan-Jun (following year)
             year_num = today.year + 1 if (today.month >= 7 and month_num <= 6) else today.year
             if today.month <= 6 and month_num >= 7:
                 year_num = today.year - 1
@@ -351,7 +346,6 @@ def extract_trevisofbc(page, source):
         if not upcoming(day, today):
             continue
 
-        # Identify home games where "Treviso" appears before the opponent
         teams = [c.strip(" -–|") for c in cells if re.search(r"[A-Za-zÀ-ÿ]{3,}", c) and "info" not in c.lower() and not re.search(r"\d{2}/\d{2}", c)]
         if len(teams) < 2:
             continue
