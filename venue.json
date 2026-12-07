@@ -1,0 +1,94 @@
+{
+  "venue": {
+    "name": "Palaverde",
+    "alternateName": "PalaVerde",
+    "city": "Villorba",
+    "region": "Veneto",
+    "province": "Treviso",
+    "postalCode": "31020",
+    "country": "IT",
+    "address": "Via Guglielmo Marconi 10",
+    "latitude": 45.72421,
+    "longitude": 12.26254,
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=45.72421,12.26254",
+    "description": {
+      "it": "Calendario aggiornato degli eventi sportivi e concerti a Treviso e Villorba: Palaverde, Stadio Monigo e Stadio Omobono Tenni.",
+      "en": "An up-to-date calendar of sports events and concerts in Treviso and Villorba: Palaverde, Stadio Monigo, and Stadio Omobono Tenni."
+    },
+    "canonicalUrl": "https://YOUR-DOMAIN.example",
+    "timezone": "Europe/Rome"
+  },
+  "venues": {
+    "palaverde": {
+      "id": "palaverde",
+      "name": "Palaverde",
+      "city": "Villorba",
+      "province": "Treviso",
+      "postalCode": "31020",
+      "address": "Via Guglielmo Marconi 10",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=45.72421,12.26254"
+    },
+    "monigo": {
+      "id": "monigo",
+      "name": "Stadio Comunale di Monigo",
+      "city": "Treviso",
+      "province": "Treviso",
+      "postalCode": "31100",
+      "address": "Viale Olimpia 4",
+      "latitude": 45.68715,
+      "longitude": 12.22138,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=45.68715,12.22138"
+    },
+    "tenni": {
+      "id": "tenni",
+      "name": "Stadio Omobono Tenni",
+      "city": "Treviso",
+      "province": "Treviso",
+      "postalCode": "31100",
+      "address": "Via Ugo Foscolo 3",
+      "latitude": 45.66734,
+      "longitude": 12.25478,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=45.66734,12.25478"
+    }
+  },
+  "data": {
+    "eventsUrl": "./events.json",
+    "sources": [
+      "https://trevisobasket.it/calendario/serie-a-tvb-2026-27/",
+      "https://imocovolley.it/calendar/calendario-incontri-2026-27/",
+      "https://benettonrugby.it/calendario/prima-squadra-maschile/",
+      "https://www.tuttocampo.it/Italia/SerieC/GironeA/Squadra/Treviso/33320/Calendario"
+    ],
+    "refreshNote": "The weekly GitHub Action publishes events.json and events.ics from source pages configured in scripts/scrape_events.py."
+  },
+  "affiliates": {
+    "tickets": {
+      "label": "Acquista Biglietti",
+      "urlTemplate": "",
+      "fallbackUrl": "https://www.google.com/search?q=Treviso+sport+biglietti"
+    },
+    "hotels": {
+      "label": "Hotel a Treviso",
+      "urlTemplate": "",
+      "fallbackUrl": "https://www.booking.com/searchresults.it.html?ss=Treviso"
+    }
+  },
+  "sponsor": {
+    "title": "Partner Locale",
+    "description": "Promuovi la tua attività a chi partecipa agli eventi a Treviso e Villorba.",
+    "cta": "Prenota questo spazio",
+    "url": "https://buy.stripe.com/REPLACE_WITH_YOUR_PAYMENT_LINK",
+    "note": "Replace with a Stripe Payment Link or self-serve sponsor form URL before launch."
+  },
+  "ads": {
+    "enabled": false,
+    "publisherId": "",
+    "slots": ["top", "between-events", "footer"]
+  },
+  "seo": {
+    "keywords": ["eventi Treviso", "Palaverde eventi", "Stadio Monigo Benetton Rugby", "Stadio Tenni Treviso calcio", "sport Treviso"],
+    "defaultImage": ""
+  }
+}
