@@ -1,26 +1,6 @@
 {
-  "updatedAt": "2026-11-23T19:35:30.233520+00:00",
+  "updatedAt": "2026-12-07T15:20:56.673599+00:00",
   "events": [
-    {
-      "title": "Prosecco DOC A.Carraro Imoco Volley vs Igor Gorgonzola Novara",
-      "startDate": "2026-11-26T20:30:00+01:00",
-      "description": "CEV Champions League",
-      "category": "volley",
-      "venue": "Palaverde",
-      "location": "Villorba, Treviso",
-      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
-      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
-    },
-    {
-      "title": "Prosecco DOC A.Carraro Imoco Volley vs Omag-Mt San Giovanni In M.No",
-      "startDate": "2026-11-29T17:00:00+01:00",
-      "description": "Campionato A1",
-      "category": "volley",
-      "venue": "Palaverde",
-      "location": "Villorba, Treviso",
-      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
-      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
-    },
     {
       "title": "Nutribullet Treviso Basket vs Virtus Bologna",
       "startDate": "2026-12-07T20:00:00+01:00",
