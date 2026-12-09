@@ -104,6 +104,28 @@
       <h2 id="getting-here-heading" class="mb-6 text-2xl font-extrabold text-slate-900 sm:text-3xl">Info Utili · Come Arrivare</h2>
       <div id="getting-here-sections" class="space-y-8"></div>
     </section>
+    <section aria-labelledby="faq-heading" class="mt-12 border-t border-slate-200 pt-10">
+      <p class="text-xs font-bold uppercase tracking-[.18em] text-orange-600">FAQ · Treviso &amp; Villorba</p>
+      <h2 id="faq-heading" class="mt-1 text-2xl font-extrabold text-slate-900">Domande frequenti su partite, concerti e ristoranti</h2>
+      <div class="mt-5 grid gap-3 md:grid-cols-2">
+        <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <summary class="cursor-pointer font-bold text-slate-900">Quali eventi ci sono oggi al Palaverde di Villorba?</summary>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Nel calendario aggiornato settimanalmente trovi tutte le prossime partite di Nutribullet Treviso Basket, Prosecco DOC Imoco Volley Conegliano e i concerti al Palaverde di Via Marconi 10, Villorba.</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <summary class="cursor-pointer font-bold text-slate-900">Dove mangiare vicino al Palaverde prima o dopo la partita?</summary>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Tra i locali più apprezzati vicino al Palaverde ci sono Ristorante Pizzeria Faville, Pizzamore in Via Roma e Pizzeria Da Renzo a Villorba, tutti facilmente raggiungibili in pochi minuti d'auto.</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <summary class="cursor-pointer font-bold text-slate-900">Dove parcheggiare per le partite allo Stadio Monigo e Stadio Tenni?</summary>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Allo Stadio Comunale di Monigo sono disponibili ampi parcheggi lungo Viale Olimpia; per lo Stadio Omobono Tenni si consiglia Piazza delle Istituzioni / Appiani a pochi minuti a piedi.</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <summary class="cursor-pointer font-bold text-slate-900">Dove trovare ristoranti e osterie vicino allo Stadio Monigo e Tenni?</summary>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Vicino a Monigo spicca Osteria Perbacco; vicino allo Stadio Tenni trovi Bar Allo Stadio in Via Ugo Foscolo, Ristorantino L'Invito e la storica Trattoria Toni del Spin in centro a Treviso.</p>
+        </details>
+      </div>
+    </section>
 
     <footer class="border-t border-slate-200 pt-6 text-sm text-slate-500">
       <p id="footer-copy">Calendario informativo indipendente. Verifica dettagli e disponibilità presso l'organizzatore ufficiale.</p>
@@ -251,16 +273,104 @@
       };
       var gettingCopy = {
         palaverde: {
-          it: { eyebrow: 'Palaverde · Villorba', title: 'Palaverde (Basket & Volley)', carTitle: 'Auto & Parcheggio', car: 'Via Guglielmo Marconi 10, Villorba (TV). Uscita A27 Treviso Nord (circa 5 min) o Pontebbana / Strada Ovest. Ampi parcheggi gratuiti direttamente intorno all’arena.', transitTitle: 'Mezzi Pubblici', transit: 'Autobus MOM dalla stazione di Treviso Centrale verso Villorba / Lancenigo; dalla stazione ferroviaria di Lancenigo circa 15 minuti a piedi.', doorsTitle: 'Biglietteria, Porte & Ristoro', doors: 'Biglietteria aperta 90 minuti prima dell’evento. Consigliato arrivare 45 minuti prima. Bar interni all’arena e pizzerie/ristori lungo Via Marconi e Viale della Repubblica.' },
-          en: { eyebrow: 'Palaverde · Villorba', title: 'Palaverde (Basketball & Volleyball)', carTitle: 'Car & Parking', car: 'Via Guglielmo Marconi 10, Villorba (TV). Take the A27 Treviso Nord exit (about 5 mins) or Strada Ovest. Large free parking lots surround the arena.', transitTitle: 'Public Transit', transit: 'MOM buses run from Treviso Centrale station toward Villorba / Lancenigo; Lancenigo train station is about a 15-minute walk away.', doorsTitle: 'Box Office, Doors & Food', doors: 'Box office opens 90 minutes before tip-off or showtime. Arrive 45 minutes early for big games. Concessions inside plus pizzerias along Via Marconi.' }
+          it: {
+            eyebrow: 'Palaverde · Villorba',
+            title: 'Palaverde (Basket & Volley)',
+            carTitle: 'Auto & Parcheggio',
+            car: 'Via Guglielmo Marconi 10, Villorba (TV). Uscita A27 Treviso Nord (circa 5 min) o Pontebbana / Strada Ovest. Ampi parcheggi gratuiti direttamente intorno all’arena.',
+            transitTitle: 'Mezzi Pubblici',
+            transit: 'Autobus MOM dalla stazione di Treviso Centrale verso Villorba / Lancenigo; dalla stazione ferroviaria di Lancenigo circa 15 minuti a piedi.',
+            doorsTitle: 'Biglietteria & Porte',
+            doors: 'Biglietteria aperta 90 minuti prima dell’evento. Consigliato arrivare 45 minuti prima per le partite di cartello.',
+            foodTitle: 'Dove Mangiare Vicino',
+            spots: [
+              { name: 'Ristorante Pizzeria Faville', note: 'Pizza e cucina con ampio parcheggio a Villorba', url: 'https://www.google.com/maps/search/?api=1&query=Ristorante+Pizzeria+Faville+Villorba' },
+              { name: 'Pizzamore Villorba', note: 'Pizza contemporanea e in pala in Via Roma', url: 'https://www.google.com/maps/search/?api=1&query=Pizzamore+Via+Roma+Villorba' },
+              { name: 'Pizzeria Da Renzo', note: 'Storica pizzeria a pochi minuti dal Palaverde', url: 'https://www.google.com/maps/search/?api=1&query=Pizzeria+Da+Renzo+Villorba' }
+            ]
+          },
+          en: {
+            eyebrow: 'Palaverde · Villorba',
+            title: 'Palaverde (Basketball & Volleyball)',
+            carTitle: 'Car & Parking',
+            car: 'Via Guglielmo Marconi 10, Villorba (TV). Take the A27 Treviso Nord exit (about 5 mins) or Strada Ovest. Large free parking lots surround the arena.',
+            transitTitle: 'Public Transit',
+            transit: 'MOM buses run from Treviso Centrale station toward Villorba / Lancenigo; Lancenigo train station is about a 15-minute walk away.',
+            doorsTitle: 'Box Office & Doors',
+            doors: 'Box office opens 90 minutes before tip-off or showtime. Arrive 45 minutes early for big games.',
+            foodTitle: 'Where to Eat Nearby',
+            spots: [
+              { name: 'Ristorante Pizzeria Faville', note: 'Wood-fired pizza & dining with free parking in Villorba', url: 'https://www.google.com/maps/search/?api=1&query=Ristorante+Pizzeria+Faville+Villorba' },
+              { name: 'Pizzamore Villorba', note: 'Top-rated contemporary & Roman-style pizza on Via Roma', url: 'https://www.google.com/maps/search/?api=1&query=Pizzamore+Via+Roma+Villorba' },
+              { name: 'Pizzeria Da Renzo', note: 'Popular local pizzeria minutes from Palaverde', url: 'https://www.google.com/maps/search/?api=1&query=Pizzeria+Da+Renzo+Villorba' }
+            ]
+          }
         },
         monigo: {
-          it: { eyebrow: 'Stadio Comunale di Monigo · Treviso', title: 'Stadio Monigo (Benetton Rugby)', carTitle: 'Auto & Parcheggio', car: 'Viale Olimpia 4, Treviso (quartiere Monigo). Comodo dalla Tangenziale / Strada Ovest. Ampi parcheggi esterni per circa 1.000 vetture lungo Viale Olimpia e aree limitrofe.', transitTitle: 'Mezzi Pubblici', transit: 'Autobus MOM linee 9, 21, 55 o 112 dalla stazione ferroviaria di Treviso Centrale verso Monigo / Viale delle Nazioni Unite (pochi minuti a piedi dallo stadio).', doorsTitle: 'Biglietteria, Porte & Terzo Tempo', doors: 'Cancelli aperti circa 90 minuti prima del calcio d’inizio. Area food & beverage interna e classico “Terzo Tempo” nel villaggio ospitalità dopo la partita.' },
-          en: { eyebrow: 'Stadio Comunale di Monigo · Treviso', title: 'Stadio Monigo (Benetton Rugby)', carTitle: 'Car & Parking', car: 'Viale Olimpia 4, Treviso (Monigo district). Easy access via the ring road / Strada Ovest, with dedicated matchday parking for ~1,000 cars along Viale Olimpia.', transitTitle: 'Public Transit', transit: 'MOM bus lines 9, 21, 55, or 112 run from Treviso Centrale train station toward Monigo / Viale delle Nazioni Unite, a short walk from the gates.', doorsTitle: 'Box Office, Gates & Food', doors: 'Gates open roughly 90 minutes before kickoff. Food trucks and bars inside the stadium plus the post-match "Terzo Tempo" fan village.' }
+          it: {
+            eyebrow: 'Stadio Comunale di Monigo · Treviso',
+            title: 'Stadio Monigo (Benetton Rugby)',
+            carTitle: 'Auto & Parcheggio',
+            car: 'Viale Olimpia 4, Treviso (quartiere Monigo). Comodo dalla Tangenziale / Strada Ovest. Ampi parcheggi esterni per circa 1.000 vetture lungo Viale Olimpia e aree limitrofe.',
+            transitTitle: 'Mezzi Pubblici',
+            transit: 'Autobus MOM linee 9, 21, 55 o 112 dalla stazione ferroviaria di Treviso Centrale verso Monigo / Viale delle Nazioni Unite (pochi minuti a piedi dallo stadio).',
+            doorsTitle: 'Biglietteria & Terzo Tempo',
+            doors: 'Cancelli aperti circa 90 minuti prima del calcio d’inizio. Area food interna e classico “Terzo Tempo” nel villaggio ospitalità dopo la partita.',
+            foodTitle: 'Dove Mangiare Vicino',
+            spots: [
+              { name: 'Osteria Perbacco', note: 'Cucina veneta e parcheggio comodo a Monigo', url: 'https://www.google.com/maps/search/?api=1&query=Osteria+Perbacco+Strada+Cisole+Treviso' },
+              { name: 'Antica Osteria Zanatta', note: 'Griglia, panini e piatti tipici a breve distanza', url: 'https://www.google.com/maps/search/?api=1&query=Antica+Osteria+Zanatta+Maserada' }
+            ]
+          },
+          en: {
+            eyebrow: 'Stadio Comunale di Monigo · Treviso',
+            title: 'Stadio Monigo (Benetton Rugby)',
+            carTitle: 'Car & Parking',
+            car: 'Viale Olimpia 4, Treviso (Monigo district). Easy access via the ring road / Strada Ovest, with dedicated matchday parking for ~1,000 cars along Viale Olimpia.',
+            transitTitle: 'Public Transit',
+            transit: 'MOM bus lines 9, 21, 55, or 112 run from Treviso Centrale train station toward Monigo / Viale delle Nazioni Unite, a short walk from the gates.',
+            doorsTitle: 'Box Office & Terzo Tempo',
+            doors: 'Gates open roughly 90 minutes before kickoff. Food trucks inside plus the post-match "Terzo Tempo" fan village.',
+            foodTitle: 'Where to Eat Nearby',
+            spots: [
+              { name: 'Osteria Perbacco', note: 'Traditional Venetian osteria with parking near Monigo', url: 'https://www.google.com/maps/search/?api=1&query=Osteria+Perbacco+Strada+Cisole+Treviso' },
+              { name: 'Antica Osteria Zanatta', note: 'Classic grill & matchday panini a short drive north', url: 'https://www.google.com/maps/search/?api=1&query=Antica+Osteria+Zanatta+Maserada' }
+            ]
+          }
         },
         tenni: {
-          it: { eyebrow: 'Stadio Omobono Tenni · Treviso', title: 'Stadio Omobono Tenni (Treviso FBC)', carTitle: 'Auto & Parcheggio', car: 'Via Ugo Foscolo 3, Treviso (appena fuori le mura). Parcheggi disponibili in zona Piazza delle Istituzioni / Appiani e lungo le vie limitrofe.', transitTitle: 'Mezzi Pubblici & A Piedi', transit: 'A 15–20 minuti a piedi dalla stazione di Treviso Centrale e dal centro storico, oppure autobus urbani MOM linee 1, 7 o 61 con fermata in Via Ugo Foscolo.', doorsTitle: 'Biglietteria, Porte & Zona', doors: 'Apertura cancelli generalmente 60–90 minuti prima del match. A pochi passi dai bar e dalle osterie del centro storico di Treviso per il pre e post partita.' },
-          en: { eyebrow: 'Stadio Omobono Tenni · Treviso', title: 'Stadio Omobono Tenni (Treviso FBC)', carTitle: 'Car & Parking', car: 'Via Ugo Foscolo 3, Treviso (just outside the city walls). Parking available near Piazza delle Istituzioni / Appiani and surrounding streets.', transitTitle: 'Public Transit & Walking', transit: 'A 15–20 minute walk from Treviso Centrale train station and the historic center, or take MOM city bus lines 1, 7, or 61 stopping right on Via Ugo Foscolo.', doorsTitle: 'Box Office, Gates & Dining', doors: 'Gates generally open 60–90 minutes before kickoff. Steps away from Treviso’s historic center bars and osterie for pre- or post-match food and drinks.' }
+          it: {
+            eyebrow: 'Stadio Omobono Tenni · Treviso',
+            title: 'Stadio Omobono Tenni (Treviso FBC)',
+            carTitle: 'Auto & Parcheggio',
+            car: 'Via Ugo Foscolo 3, Treviso (appena fuori le mura). Parcheggi disponibili in zona Piazza delle Istituzioni / Appiani e lungo le vie limitrofe.',
+            transitTitle: 'Mezzi Pubblici & A Piedi',
+            transit: 'A 15–20 minuti a piedi dalla stazione di Treviso Centrale e dal centro storico, oppure autobus urbani MOM linee 1, 7 o 61 con fermata in Via Ugo Foscolo.',
+            doorsTitle: 'Biglietteria & Porte',
+            doors: 'Apertura cancelli generalmente 60–90 minuti prima del match. A pochi passi dalle mura e dal centro storico di Treviso.',
+            foodTitle: 'Dove Mangiare Vicino',
+            spots: [
+              { name: 'Bar Allo Stadio', note: 'Panini e aperitivo pre-partita in Via Ugo Foscolo', url: 'https://www.google.com/maps/search/?api=1&query=Bar+Allo+Stadio+Via+Ugo+Foscolo+Treviso' },
+              { name: "Ristorantino L'Invito", note: 'Cucina curata al Parco di Villa Margherita', url: 'https://www.google.com/maps/search/?api=1&query=Ristorantino+L+Invito+Treviso' },
+              { name: 'Trattoria Toni del Spin', note: 'Storica osteria trevigiana in centro (~15 min a piedi)', url: 'https://www.google.com/maps/search/?api=1&query=Trattoria+Toni+del+Spin+Treviso' }
+            ]
+          },
+          en: {
+            eyebrow: 'Stadio Omobono Tenni · Treviso',
+            title: 'Stadio Omobono Tenni (Treviso FBC)',
+            carTitle: 'Car & Parking',
+            car: 'Via Ugo Foscolo 3, Treviso (just outside the city walls). Parking available near Piazza delle Istituzioni / Appiani and surrounding streets.',
+            transitTitle: 'Public Transit & Walking',
+            transit: 'A 15–20 minute walk from Treviso Centrale train station and the historic center, or take MOM city bus lines 1, 7, or 61 stopping right on Via Ugo Foscolo.',
+            doorsTitle: 'Box Office & Gates',
+            doors: 'Gates generally open 60–90 minutes before kickoff. Steps from Treviso’s city walls and historic center.',
+            foodTitle: 'Where to Eat Nearby',
+            spots: [
+              { name: 'Bar Allo Stadio', note: 'Pre-match panini & drinks right outside on Via Ugo Foscolo', url: 'https://www.google.com/maps/search/?api=1&query=Bar+Allo+Stadio+Via+Ugo+Foscolo+Treviso' },
+              { name: "Ristorantino L'Invito", note: 'Sit-down Italian & seafood beside Villa Margherita park', url: 'https://www.google.com/maps/search/?api=1&query=Ristorantino+L+Invito+Treviso' },
+              { name: 'Trattoria Toni del Spin', note: 'Historic Treviso trattoria in the center (~15 min walk)', url: 'https://www.google.com/maps/search/?api=1&query=Trattoria+Toni+del+Spin+Treviso' }
+            ]
+          }
         }
       };
       var catKey = { all: 'all', basket: 'basket', basketball: 'basket', volley: 'volley', volleyball: 'volley', rugby: 'rugby', calcio: 'calcio', football: 'calcio', soccer: 'calcio', concert: 'concert', concerts: 'concert' };
@@ -348,6 +458,12 @@
         $('getting-here-sections').innerHTML = venueIds.map(function (vId) {
           var v = resolveVenue({ venueId: vId });
           var info = gettingCopy[vId][lang];
+          var foodList = (info.spots || []).map(function (s) {
+            return '<li class="border-b border-slate-100 pb-2 last:border-b-0 last:pb-0">' +
+              '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" class="font-bold text-slate-900 underline decoration-orange-500 underline-offset-2 hover:text-orange-600">' + escapeHtml(s.name) + ' →</a>' +
+              '<span class="mt-0.5 block text-xs text-slate-500">' + escapeHtml(s.note) + '</span>' +
+            '</li>';
+          }).join('');
           return '<div>' +
             '<div class="mb-4 flex flex-wrap items-end justify-between gap-3">' +
               '<div>' +
@@ -356,7 +472,7 @@
               '</div>' +
               '<a href="' + escapeHtml(v.mapUrl) + '" target="_blank" rel="noopener" class="text-sm font-bold text-slate-900 underline decoration-orange-500 decoration-2 underline-offset-4 hover:text-orange-600">' + copy[lang].openMap + '</a>' +
             '</div>' +
-            '<div class="grid gap-4 md:grid-cols-3">' +
+            '<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">' +
               '<article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">' +
                 '<div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-base text-slate-900" aria-hidden="true">⌖</div>' +
                 '<h4 class="text-base font-extrabold text-slate-900">' + escapeHtml(info.carTitle) + '</h4>' +
@@ -371,6 +487,11 @@
                 '<div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-base text-slate-900" aria-hidden="true">◷</div>' +
                 '<h4 class="text-base font-extrabold text-slate-900">' + escapeHtml(info.doorsTitle) + '</h4>' +
                 '<p class="mt-2 text-sm leading-6 text-slate-600">' + escapeHtml(info.doors) + '</p>' +
+              '</article>' +
+              '<article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">' +
+                '<div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-base text-slate-900" aria-hidden="true">✦</div>' +
+                '<h4 class="text-base font-extrabold text-slate-900">' + escapeHtml(info.foodTitle) + '</h4>' +
+                '<ul class="mt-2 space-y-2 text-sm">' + foodList + '</ul>' +
               '</article>' +
             '</div>' +
           '</div>';
