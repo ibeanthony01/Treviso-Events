@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T17:39:34.076065+00:00",
+  "updatedAt": "2026-12-09T17:45:41.710787+00:00",
   "events": [
     {
       "title": "Benetton Rugby vs Lyon Rugby",
@@ -41,6 +41,19 @@
       "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
     },
     {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Cda Volley Talmassons",
+      "startDate": "2026-12-26T17:00:00+01:00",
+      "description": "Campionato A1",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
+    },
+    {
       "title": "Benetton Rugby vs Zebre Parma",
       "startDate": "2026-12-27T14:30:00+01:00",
       "description": "United Rugby Championship",
@@ -67,6 +80,19 @@
       "sourceUrl": "https://www.tuttosport.com/squadra/calcio/treviso/calendario/t1451"
     },
     {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Reale Mutua Fenera Chieri",
+      "startDate": "2027-01-06T20:30:00+01:00",
+      "description": "Campionato A1",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
+    },
+    {
       "title": "Nutribullet Treviso Basket vs Napoli Basketball",
       "startDate": "2027-01-10T19:00:00+01:00",
       "description": "Lega Basket Serie A",
@@ -78,6 +104,19 @@
       "longitude": 12.26254,
       "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
       "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
+    },
+    {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Dresdner SC",
+      "startDate": "2027-01-14T20:30:00+01:00",
+      "description": "CEV Champions League",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
     },
     {
       "title": "Benetton Rugby vs Hollywoodbets Sharks",
@@ -104,6 +143,19 @@
       "longitude": 12.25478,
       "ticketUrl": "https://trevisocalcio.tv/biglietteria-e-accrediti/",
       "sourceUrl": "https://www.tuttosport.com/squadra/calcio/treviso/calendario/t1451"
+    },
+    {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Il Bisonte Firenze",
+      "startDate": "2027-01-17T17:00:00+01:00",
+      "description": "Campionato A1",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
     },
     {
       "title": "Benetton Rugby vs Vodacom Bulls",
@@ -158,6 +210,19 @@
       "sourceUrl": "https://www.tuttosport.com/squadra/calcio/treviso/calendario/t1451"
     },
     {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Igor Gorgonzola Novara",
+      "startDate": "2027-01-31T17:00:00+01:00",
+      "description": "Campionato A1",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
+    },
+    {
       "title": "Nutribullet Treviso Basket vs Dolomiti Energia Trentino",
       "startDate": "2027-01-31T19:00:00+01:00",
       "description": "Lega Basket Serie A",
@@ -169,6 +234,32 @@
       "longitude": 12.26254,
       "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
       "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
+    },
+    {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Developres RZESZÓW",
+      "startDate": "2027-02-03T20:30:00+01:00",
+      "description": "CEV Champions League",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
+    },
+    {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Chorus Life Bergamo",
+      "startDate": "2027-02-07T17:00:00+01:00",
+      "description": "Campionato A1",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
     },
     {
       "title": "Treviso FBC vs Renate",
@@ -197,6 +288,19 @@
       "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
     },
     {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Numia Vero Volley Milano",
+      "startDate": "2027-02-21T17:00:00+01:00",
+      "description": "Campionato A1",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
+    },
+    {
       "title": "Treviso FBC vs Folgore Caratese",
       "startDate": "2027-02-28T15:00:00+01:00",
       "description": "Serie C · Girone A",
@@ -221,6 +325,32 @@
       "longitude": 12.25478,
       "ticketUrl": "https://trevisocalcio.tv/biglietteria-e-accrediti/",
       "sourceUrl": "https://www.tuttosport.com/squadra/calcio/treviso/calendario/t1451"
+    },
+    {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Savino Del Bene Scandicci",
+      "startDate": "2027-03-07T17:00:00+01:00",
+      "description": "Campionato A1",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
+    },
+    {
+      "title": "Prosecco DOC A.Carraro Imoco Volley vs Banca Valsabbina Millenium Brescia",
+      "startDate": "2027-03-14T17:00:00+01:00",
+      "description": "Campionato A1",
+      "category": "volley",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
+      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
     },
     {
       "title": "Nutribullet Treviso Basket vs Acqua S.Bernardo Cantù",
@@ -353,7 +483,5 @@
       "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
     }
   ],
-  "sourceFailures": [
-    "Prosecco DOC Imoco Volley: <urlopen error [Errno 101] Network is unreachable>"
-  ]
+  "sourceFailures": []
 }
