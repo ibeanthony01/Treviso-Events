@@ -417,22 +417,44 @@ def extract(page, source):
 
 
 def fetch_source(source):
+    import socket
+    import time as _time
+    import urllib.request
+
     url = source["url"]
     if not urlparse(url).scheme.startswith("http"):
         raise ValueError(f"Not an HTTP(S) URL: {url}")
-    req = Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7",
-            "Connection": "keep-alive",
-        },
-    )
-    with urlopen(req, timeout=25) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status} for {url}")
-        return response.read().decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+
+    # Prefer IPv4 to avoid GitHub Actions IPv6 "Network is unreachable" errors
+    orig_getaddrinfo = socket.getaddrinfo
+    def ipv4_only(host, port, family=0, type=0, proto=0, flags=0):
+        return orig_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+
+    socket.getaddrinfo = ipv4_only
+    try:
+        last_err = None
+        for attempt in range(2):
+            try:
+                req = Request(
+                    url,
+                    headers={
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                        "Accept-Language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7",
+                        "Connection": "keep-alive",
+                    },
+                )
+                with urlopen(req, timeout=25) as response:
+                    if response.status != 200:
+                        raise RuntimeError(f"HTTP {response.status} for {url}")
+                    return response.read().decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+            except Exception as exc:
+                last_err = exc
+                if attempt == 0:
+                    _time.sleep(2)
+        raise last_err
+    finally:
+        socket.getaddrinfo = orig_getaddrinfo
 
 
 def ics_escape(value):
@@ -542,19 +564,34 @@ def load_manual_events():
 
 def main():
     manual_events = load_manual_events()
+    existing_events = []
+    events_path = ROOT / "events.json"
+    if events_path.exists():
+        try:
+            existing_events = json.loads(events_path.read_text(encoding="utf-8")).get("events", [])
+        except Exception:
+            existing_events = []
+
+    today = datetime.now(ROME).date()
     results, failures = [], []
     for source in CONFIG["sources"]:
         try:
             html = fetch_source(source)
             found = extract(html, source)
             print(f"{source['name']}: {len(found)} event(s)")
-            if not found:
-                preview = re.sub(r"\s+", " ", BeautifulSoup(html, "html.parser").get_text(" ", strip=True))[:250]
-                print(f"  Debug preview ({source['name']}): {preview}")
             results.extend(found)
         except Exception as exc:
             failures.append(f"{source['name']}: {exc}")
             print(f"Warning: {failures[-1]}", file=sys.stderr)
+            # Keep previously scraped upcoming events for this source on transient errors
+            cached = [
+                ev for ev in existing_events
+                if ev.get("sourceUrl") == source["url"]
+                and parse_local_datetime(ev["startDate"]).astimezone(ROME).date() >= today
+            ]
+            if cached:
+                print(f"  Kept {len(cached)} cached event(s) for {source['name']}")
+                results.extend(cached)
 
     unique = {}
     for event in results:
@@ -564,7 +601,7 @@ def main():
         unique[event_key(event)] = event
     events = sorted(unique.values(), key=lambda x: x["startDate"])
     payload = {"updatedAt": datetime.now(timezone.utc).isoformat(), "events": events, "sourceFailures": failures}
-    (ROOT / "events.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    events_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (ROOT / "events.ics").write_text(write_ics(events), encoding="utf-8", newline="")
     print(f"Wrote {len(events)} unique events to events.json and events.ics")
     if failures and not events:
