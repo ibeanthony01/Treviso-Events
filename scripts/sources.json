@@ -2,13 +2,6 @@
   "venue_match_terms": ["palaverde", "villorba", "monigo", "tenni", "treviso"],
   "sources": [
     {
-      "name": "Nutribullet Treviso Basket",
-      "url": "https://trevisobasket.it/calendario/serie-a-tvb-2026-27/",
-      "category": "basket",
-      "venueId": "palaverde",
-      "parser": "trevisobasket"
-    },
-    {
       "name": "Prosecco DOC Imoco Volley",
       "url": "https://imocovolley.it/calendar/calendario-incontri-2026-27/",
       "category": "volley",
@@ -21,13 +14,8 @@
       "category": "rugby",
       "venueId": "monigo",
       "parser": "benettonrugby"
-    },
-    {
-      "name": "Treviso FBC",
-      "url": "https://www.tuttocampo.it/Italia/SerieC/GironeA/Squadra/Treviso/33320/Calendario",
-      "category": "calcio",
-      "venueId": "tenni",
-      "parser": "trevisofbc"
     }
+  ]
+}
   ]
 }
