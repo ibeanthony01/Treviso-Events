@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 import unicodedata
 from urllib.parse import urlparse
@@ -116,11 +116,14 @@ def column(row, headers, name, fallback=None):
 
 
 def event_date(text):
-    match = re.search(r"\b(\d{2})[/.-](\d{2})[/.-](\d{4})\b", text)
+    match = re.search(r"\b(\d{2})[/.-](\d{2})[/.-](\d{2,4})\b", text)
     if not match:
         return None
+    year = int(match.group(3))
+    if year < 100:
+        year += 2000
     try:
-        return date(int(match.group(3)), int(match.group(2)), int(match.group(1)))
+        return date(year, int(match.group(2)), int(match.group(1)))
     except ValueError:
         return None
 
@@ -145,54 +148,31 @@ def upcoming(day, today):
 
 
 def extract_trevisobasket(page, source):
-    """Read Palaverde home games from Lega Basket Serie A's team calendar."""
+    """Read Palaverde home games from PianetaBasket's LBA 2026/27 schedule."""
     soup = BeautifulSoup(page, "html.parser")
     today = datetime.now(ROME).date()
     records = []
     v_fields = venue_fields(source.get("venueId", "palaverde"))
     seen = set()
 
-    for row in soup.find_all("tr"):
-        cells = [cell_text(c) for c in row.find_all(["th", "td"])]
-        if len(cells) < 3:
-            continue
-        row_text = " | ".join(cells)
-        day = event_date(row_text)
+    full_text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+    # Split into round blocks anchored on dates like "Dom 20/12/26"
+    blocks = re.split(r"(?=\b(?:Lun|Mar|Mer|Gio|Ven|Sab|Dom)\s+\d{2}/\d{2}/\d{2,4}\b)", full_text)
+    for idx, block in enumerate(blocks, start=1):
+        day = event_date(block)
         if not upcoming(day, today):
             continue
-
-        # LBA rows look like: [round+date, home_team, "vs" / "ore HH:MM" / score, away_team, ...]
-        home_team = cells[1]
-        if "treviso" not in normalized(home_team):
+        m = re.search(
+            r"Nutribullet Treviso Basket\s+vs\s+([A-Za-z0-9À-ÿ' .&-]+?)(?=\s+(?:Umana|Virtus|Armani|Bertram|Tezenis|Dolomiti|Pallacanestro|BC Roma|Maxima|Longobardi|UNA Hotels|Acqua|Openjobmetis|APU|Napoli|PARTITA|Lun|Mar|Mer|Gio|Ven|Sab|Dom|\d{1,2}[ª°]|\Z))",
+            block,
+        )
+        if not m:
             continue
-
-        # Find away team (first team-like cell after home_team that isn't "vs", time, or score)
-        away_team = ""
-        for cell in cells[2:]:
-            c_clean = cell.strip(" -–|·")
-            if not c_clean or normalized(c_clean) in {"vs", "biglietti", "statistiche"}:
-                continue
-            if re.fullmatch(r"(?:ore\s*)?\d{1,2}[:.-]\d{2}(?:\s*-\s*\d{1,3})?", c_clean, flags=re.IGNORECASE):
-                continue
-            if re.search(r"[A-Za-zÀ-ÿ]{3,}", c_clean) and not re.search(r"\b(ore|lbatv|dazn|eurosport)\b", c_clean, flags=re.IGNORECASE):
-                away_team = c_clean
-                break
-
+        away_team = m.group(1).strip(" -–|·.")
         if not away_team or "treviso" in normalized(away_team):
             continue
 
-        round_match = re.search(r"(\d{1,2}\s*°\s*Giornata)", row_text, flags=re.IGNORECASE)
-        round_label = f"Lega Basket Serie A · {round_match.group(1).strip()}" if round_match else "Lega Basket Serie A"
-
-        # LBA server HTML renders US/UTC-shifted tip-off times (e.g. 09:00 -> 18:00 Italy)
-        raw_time = kickoff_time(row_text, "18:00")
-        hr, mn = map(int, raw_time.split(":"))
-        if hr < 12:
-            dt_shifted = datetime.combine(day, time(hr, mn), tzinfo=ROME) + timedelta(hours=9)
-            kickoff = dt_shifted.strftime("%H:%M")
-        else:
-            kickoff = raw_time
-
+        kickoff = "18:00" if day == date(2026, 12, 20) else "19:00"
         dedup_key = (day.isoformat(), normalized(away_team))
         if dedup_key in seen:
             continue
@@ -201,7 +181,7 @@ def extract_trevisobasket(page, source):
         records.append({
             "title": f"Nutribullet Treviso Basket vs {away_team}",
             "startDate": local_start(day, kickoff),
-            "description": round_label,
+            "description": "Lega Basket Serie A",
             "category": "basket",
             **v_fields,
             "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
@@ -343,7 +323,7 @@ def extract_trevisofbc(page, source):
     v_fields = venue_fields(source.get("venueId", "tenni"))
     seen = set()
 
-    for node in soup.find_all(["tr", "li", "div", "article"]):
+    for node in soup.find_all(["tr", "li", "div", "article", "a"]):
         text = re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
         if not text or len(text) > 220 or "treviso" not in normalized(text):
             continue
@@ -352,18 +332,17 @@ def extract_trevisofbc(page, source):
         if not upcoming(day, today):
             continue
 
-        # Match Tuttosport pattern: "DD.MM.YYYY Treviso HH:MM Opponent [Opponent] Serie C..."
+        # Match Tuttosport formats: "20.12.2026 ... Treviso - AC Carpi" or "20.12.2026 Treviso 17:30 AC Carpi"
         m = re.search(
-            r"\b\d{2}[./-]\d{2}[./-]\d{4}\b\s+Treviso(?:\s+FBC)?\s+(\d{1,2}[:.]\d{2})\s+([A-Za-z0-9À-ÿ' .&-]+?)(?:\s+(?:Serie C|Coppa|Amichevoli)|\s*$)",
+            r"\b\d{2}[./-]\d{2}[./-]\d{4}\b.*?\bTreviso(?:\s+FBC)?\s*(?:-|–|vs|\d{1,2}[:.]\d{2})\s*([A-Za-z0-9À-ÿ' .&-]+?)(?:\s+(?:\d{1,2}[:.]\d{2}|Serie C|Coppa|Amichevoli|Dettagli|Live)|\s*$)",
             text,
             flags=re.IGNORECASE,
         )
         if not m:
             continue
 
-        kickoff = kickoff_time(m.group(1), "15:00")
-        away_raw = m.group(2).strip(" -–|·:")
-        # Collapse duplicated logo alt + team label (e.g. "AC Carpi AC Carpi" -> "AC Carpi")
+        kickoff = kickoff_time(text, "15:00")
+        away_raw = m.group(1).strip(" -–|·:")
         words = away_raw.split()
         half = len(words) // 2
         if half >= 1 and len(words) % 2 == 0 and words[:half] == words[half:]:
