@@ -156,9 +156,8 @@ def extract_trevisobasket(page, source):
     seen = set()
 
     full_text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
-    # Split into round blocks anchored on dates like "Dom 20/12/26"
     blocks = re.split(r"(?=\b(?:Lun|Mar|Mer|Gio|Ven|Sab|Dom)\s+\d{2}/\d{2}/\d{2,4}\b)", full_text)
-    for idx, block in enumerate(blocks, start=1):
+    for block in blocks:
         day = event_date(block)
         if not upcoming(day, today):
             continue
@@ -316,49 +315,44 @@ def extract_benettonrugby(page, source):
 
 
 def extract_trevisofbc(page, source):
-    """Read Stadio Omobono Tenni home matches from Tuttosport's Treviso schedule."""
+    """Read Stadio Omobono Tenni home matches from Tuttosport's role=row schedule."""
     soup = BeautifulSoup(page, "html.parser")
     today = datetime.now(ROME).date()
     records = []
     v_fields = venue_fields(source.get("venueId", "tenni"))
     seen = set()
 
-    for node in soup.find_all(["tr", "li", "div", "article", "a"]):
-        text = re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
-        if not text or len(text) > 220 or "treviso" not in normalized(text):
+    for row in soup.select('[role="row"]'):
+        cells = row.find_all(attrs={"role": "cell"}, recursive=False)
+        if len(cells) < 3:
             continue
 
-        day = event_date(text)
-        if not upcoming(day, today):
+        home_team = cell_text(cells[0])
+        away_team = cell_text(cells[2])
+        if normalized(home_team) != "treviso" or not away_team or normalized(away_team) == "treviso":
             continue
 
-        # Match Tuttosport formats: "20.12.2026 ... Treviso - AC Carpi" or "20.12.2026 Treviso 17:30 AC Carpi"
-        m = re.search(
-            r"\b\d{2}[./-]\d{2}[./-]\d{4}\b.*?\bTreviso(?:\s+FBC)?\s*(?:-|–|vs|\d{1,2}[:.]\d{2})\s*([A-Za-z0-9À-ÿ' .&-]+?)(?:\s+(?:\d{1,2}[:.]\d{2}|Serie C|Coppa|Amichevoli|Dettagli|Live)|\s*$)",
-            text,
-            flags=re.IGNORECASE,
-        )
-        if not m:
+        time_tag = cells[1].find("time")
+        dt_attr = time_tag.get("datetime", "") if time_tag else ""
+        if not dt_attr:
             continue
 
-        kickoff = kickoff_time(text, "15:00")
-        away_raw = m.group(1).strip(" -–|·:")
-        words = away_raw.split()
-        half = len(words) // 2
-        if half >= 1 and len(words) % 2 == 0 and words[:half] == words[half:]:
-            away_raw = " ".join(words[:half])
-
-        if not away_raw or normalized(away_raw).startswith("treviso"):
+        try:
+            dt_local = datetime.fromisoformat(dt_attr.replace("Z", "+00:00")).astimezone(ROME)
+        except ValueError:
             continue
 
-        dedup_key = (day.isoformat(), normalized(away_raw))
+        if dt_local.date() < today:
+            continue
+
+        dedup_key = (dt_local.date().isoformat(), normalized(away_team))
         if dedup_key in seen:
             continue
         seen.add(dedup_key)
 
         records.append({
-            "title": f"Treviso FBC vs {away_raw}",
-            "startDate": local_start(day, kickoff),
+            "title": f"Treviso FBC vs {away_team}",
+            "startDate": dt_local.isoformat(timespec="seconds"),
             "description": "Serie C · Girone A",
             "category": "calcio",
             **v_fields,
