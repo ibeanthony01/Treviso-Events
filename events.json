@@ -196,19 +196,7 @@
       "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
       "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
     },
-    {
-      "title": "Benetton Rugby vs Ulster Rugby",
-      "startDate": "2027-03-20T20:45:00+01:00",
-      "description": "United Rugby Championship",
-      "category": "rugby",
-      "venueId": "monigo",
-      "venue": "Stadio Comunale di Monigo",
-      "location": "Treviso, Treviso",
-      "latitude": 45.68715,
-      "longitude": 12.22138,
-      "ticketUrl": "https://benettonrugby.it/tickets/biglietti-partite/",
-      "sourceUrl": "https://benettonrugby.it/calendario/prima-squadra-maschile/"
-    },
+    
     {
       "title": "Benetton Rugby vs Ulster Rugby",
       "startDate": "2027-03-27T20:45:00+01:00",
