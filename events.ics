@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:benetton-rugby-vs-lyon-rugby-2026-12-12@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20261212T173000Z
 SUMMARY:Benetton Rugby vs Lyon Rugby
 LOCATION:Stadio Comunale di Monigo\, Viale Olimpia 4\, Treviso
@@ -13,26 +13,8 @@ DESCRIPTION:EPCR Challenge Cup
 URL:https://benettonrugby.it/tickets/biglietti-partite/
 END:VEVENT
 BEGIN:VEVENT
-UID:treviso-fbc-vs-desenzano-2026-12-20@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20261220T133000Z
-SUMMARY:Treviso FBC vs Desenzano
-LOCATION:Stadio Omobono Tenni\, Via Ugo Foscolo 3\, Treviso
-DESCRIPTION:Serie C · Girone A
-URL:https://trevisocalcio.tv/biglietteria-e-accrediti/
-END:VEVENT
-BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-tezenis-verona-2026-12-20@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20261220T170000Z
-SUMMARY:Nutribullet Treviso Basket vs Tezenis Verona
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 12° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-cda-volley-talmassons-2026-12-26@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20261226T160000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Cda Volley Talmassons
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -41,7 +23,7 @@ URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
 UID:benetton-rugby-vs-zebre-parma-2026-12-27@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20261227T133000Z
 SUMMARY:Benetton Rugby vs Zebre Parma
 LOCATION:Stadio Comunale di Monigo\, Viale Olimpia 4\, Treviso
@@ -49,17 +31,8 @@ DESCRIPTION:United Rugby Championship
 URL:https://benettonrugby.it/tickets/biglietti-partite/
 END:VEVENT
 BEGIN:VEVENT
-UID:treviso-fbc-vs-trento-2027-01-03@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270103T133000Z
-SUMMARY:Treviso FBC vs Trento
-LOCATION:Stadio Omobono Tenni\, Via Ugo Foscolo 3\, Treviso
-DESCRIPTION:Serie C · Girone A
-URL:https://trevisocalcio.tv/biglietteria-e-accrediti/
-END:VEVENT
-BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-reale-mutua-fenera-chieri-2027-01-06@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270106T193000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Reale Mutua Fenera Chieri
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -67,17 +40,8 @@ DESCRIPTION:Campionato A1
 URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-napoli-basket-2027-01-10@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270110T180000Z
-SUMMARY:Nutribullet Treviso Basket vs Napoli Basket
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 15° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-dresdner-sc-2027-01-14@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270114T193000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Dresdner SC
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -86,7 +50,7 @@ URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
 UID:benetton-rugby-vs-hollywoodbets-sharks-2027-01-16@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270116T173000Z
 SUMMARY:Benetton Rugby vs Hollywoodbets Sharks
 LOCATION:Stadio Comunale di Monigo\, Viale Olimpia 4\, Treviso
@@ -94,17 +58,8 @@ DESCRIPTION:EPCR Challenge Cup
 URL:https://benettonrugby.it/tickets/biglietti-partite/
 END:VEVENT
 BEGIN:VEVENT
-UID:treviso-fbc-vs-alcione-milano-2027-01-17@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270117T133000Z
-SUMMARY:Treviso FBC vs Alcione Milano
-LOCATION:Stadio Omobono Tenni\, Via Ugo Foscolo 3\, Treviso
-DESCRIPTION:Serie C · Girone A
-URL:https://trevisocalcio.tv/biglietteria-e-accrediti/
-END:VEVENT
-BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-il-bisonte-firenze-2027-01-17@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270117T160000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Il Bisonte Firenze
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -113,7 +68,7 @@ URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
 UID:benetton-rugby-vs-vodacom-bulls-2027-01-23@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270123T173000Z
 SUMMARY:Benetton Rugby vs Vodacom Bulls
 LOCATION:Stadio Comunale di Monigo\, Viale Olimpia 4\, Treviso
@@ -121,17 +76,8 @@ DESCRIPTION:United Rugby Championship
 URL:https://benettonrugby.it/tickets/biglietti-partite/
 END:VEVENT
 BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-umana-reyer-venezia-2027-01-24@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270124T180000Z
-SUMMARY:Nutribullet Treviso Basket vs Umana Reyer Venezia
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 17° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
 UID:benetton-rugby-vs-hollywoodbets-sharks-2027-01-30@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270130T194500Z
 SUMMARY:Benetton Rugby vs Hollywoodbets Sharks
 LOCATION:Stadio Comunale di Monigo\, Viale Olimpia 4\, Treviso
@@ -140,7 +86,7 @@ URL:https://benettonrugby.it/tickets/biglietti-partite/
 END:VEVENT
 BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-igor-gorgonzola-novara-2027-01-31@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270131T160000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Igor Gorgonzola Novara
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -148,17 +94,8 @@ DESCRIPTION:Campionato A1
 URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-dolomiti-energia-trentino-2027-01-31@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270131T180000Z
-SUMMARY:Nutribullet Treviso Basket vs Dolomiti Energia Trentino
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 18° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-developres-rzesz-w-2027-02-03@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270203T193000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Developres RZESZÓW
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -167,7 +104,7 @@ URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-chorus-life-bergamo-2027-02-07@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270207T160000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Chorus Life Bergamo
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -175,26 +112,8 @@ DESCRIPTION:Campionato A1
 URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
-UID:treviso-fbc-vs-renate-2027-02-10@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270210T133000Z
-SUMMARY:Treviso FBC vs Renate
-LOCATION:Stadio Omobono Tenni\, Via Ugo Foscolo 3\, Treviso
-DESCRIPTION:Serie C · Girone A
-URL:https://trevisocalcio.tv/biglietteria-e-accrediti/
-END:VEVENT
-BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-openjobmetis-varese-2027-02-14@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270214T180000Z
-SUMMARY:Nutribullet Treviso Basket vs Openjobmetis Varese
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 20° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-numia-vero-volley-milano-2027-02-21@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270221T160000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Numia Vero Volley Milano
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -202,17 +121,8 @@ DESCRIPTION:Campionato A1
 URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
-UID:treviso-fbc-vs-cittadella-2027-03-07@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270307T133000Z
-SUMMARY:Treviso FBC vs Cittadella
-LOCATION:Stadio Omobono Tenni\, Via Ugo Foscolo 3\, Treviso
-DESCRIPTION:Serie C · Girone A
-URL:https://trevisocalcio.tv/biglietteria-e-accrediti/
-END:VEVENT
-BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-savino-del-bene-scandicci-2027-03-07@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270307T160000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Savino Del Bene Scandicci
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -221,7 +131,7 @@ URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
 UID:prosecco-doc-a-carraro-imoco-volley-vs-banca-valsabbina-millenium-brescia-2027-03-14@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270314T160000Z
 SUMMARY:Prosecco DOC A.Carraro Imoco Volley vs Banca Valsabbina Millenium Brescia
 LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
@@ -229,26 +139,8 @@ DESCRIPTION:Campionato A1
 URL:https://www.vivaticket.com/it/search?q=Imoco%20Volley
 END:VEVENT
 BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-acqua-s-bernardo-cant-2027-03-14@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270314T180000Z
-SUMMARY:Nutribullet Treviso Basket vs Acqua S.Bernardo Cantù
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 22° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-maxima-roma-2027-03-21@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270321T180000Z
-SUMMARY:Nutribullet Treviso Basket vs Maxima Roma
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 23° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
 UID:benetton-rugby-vs-ulster-rugby-2027-03-27@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270327T194500Z
 SUMMARY:Benetton Rugby vs Ulster Rugby
 LOCATION:Stadio Comunale di Monigo\, Viale Olimpia 4\, Treviso
@@ -256,48 +148,12 @@ DESCRIPTION:United Rugby Championship
 URL:https://benettonrugby.it/tickets/biglietti-partite/
 END:VEVENT
 BEGIN:VEVENT
-UID:treviso-fbc-vs-albinoleffe-2027-04-04@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270404T130000Z
-SUMMARY:Treviso FBC vs Albinoleffe
-LOCATION:Stadio Omobono Tenni\, Via Ugo Foscolo 3\, Treviso
-DESCRIPTION:Serie C · Girone A
-URL:https://trevisocalcio.tv/biglietteria-e-accrediti/
-END:VEVENT
-BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-pallacanestro-trieste-2027-04-04@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270404T170000Z
-SUMMARY:Nutribullet Treviso Basket vs Pallacanestro Trieste
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 25° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-bertram-derthona-tortona-2027-04-18@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270418T170000Z
-SUMMARY:Nutribullet Treviso Basket vs Bertram Derthona Tortona
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 27° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
-END:VEVENT
-BEGIN:VEVENT
 UID:benetton-rugby-vs-cardiff-rugby-2027-05-08@treviso-eventi
-DTSTAMP:20261209T163433Z
+DTSTAMP:20261209T171228Z
 DTSTART:20270508T184500Z
 SUMMARY:Benetton Rugby vs Cardiff Rugby
 LOCATION:Stadio Comunale di Monigo\, Viale Olimpia 4\, Treviso
 DESCRIPTION:United Rugby Championship
 URL:https://benettonrugby.it/tickets/biglietti-partite/
-END:VEVENT
-BEGIN:VEVENT
-UID:nutribullet-treviso-basket-vs-ea7-emporio-armani-milano-2027-05-09@treviso-eventi
-DTSTAMP:20261209T163433Z
-DTSTART:20270509T170000Z
-SUMMARY:Nutribullet Treviso Basket vs EA7 Emporio Armani Milano
-LOCATION:Palaverde\, Via Guglielmo Marconi 10\, Villorba
-DESCRIPTION:Lega Basket Serie A · 30° Giornata
-URL:https://www.vivaticket.com/it/search?q=Treviso%20Basket
 END:VEVENT
 END:VCALENDAR
