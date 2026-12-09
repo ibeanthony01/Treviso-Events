@@ -145,13 +145,55 @@ def upcoming(day, today):
 
 
 def extract_trevisobasket(page, source):
-    """Read Palaverde home games from Lega Basket Serie A's official team calendar."""
+    """Read Palaverde home games from Lega Basket Serie A (__NEXT_DATA__ or table)."""
     soup = BeautifulSoup(page, "html.parser")
     today = datetime.now(ROME).date()
     records = []
     v_fields = venue_fields(source.get("venueId", "palaverde"))
     seen = set()
 
+    # 1. Check Next.js __NEXT_DATA__ JSON payload (used by legabasket.it)
+    next_tag = soup.find("script", id="__NEXT_DATA__")
+    if next_tag and next_tag.string:
+        try:
+            payload = json.loads(next_tag.string)
+            stack = [payload]
+            while stack:
+                cur = stack.pop()
+                if isinstance(cur, list):
+                    stack.extend(cur)
+                elif isinstance(cur, dict):
+                    home = str(cur.get("home_team_name") or cur.get("squadra_casa") or cur.get("homeTeam") or "")
+                    away = str(cur.get("away_team_name") or cur.get("squadra_ospite") or cur.get("awayTeam") or "")
+                    raw_dt = str(cur.get("match_date") or cur.get("data") or cur.get("startDate") or "")
+                    if "treviso" in normalized(home) and away and raw_dt:
+                        day = event_date(raw_dt)
+                        if not day and re.match(r"\d{4}-\d{2}-\d{2}", raw_dt):
+                            day = date.fromisoformat(raw_dt[:10])
+                        if upcoming(day, today):
+                            kickoff = kickoff_time(raw_dt + " " + str(cur.get("match_time") or cur.get("ora") or ""), "19:00")
+                            giornata = str(cur.get("round") or cur.get("giornata") or "").strip()
+                            desc = f"Lega Basket Serie A · {giornata}° Giornata" if giornata.isdigit() else "Lega Basket Serie A"
+                            key = (day.isoformat(), normalized(away))
+                            if key not in seen:
+                                seen.add(key)
+                                records.append({
+                                    "title": f"Nutribullet Treviso Basket vs {away.strip()}",
+                                    "startDate": local_start(day, kickoff),
+                                    "description": desc,
+                                    "category": "basket",
+                                    **v_fields,
+                                    "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+                                    "sourceUrl": source["url"],
+                                })
+                    stack.extend(cur.values())
+        except (ValueError, TypeError):
+            pass
+
+    if records:
+        return records
+
+    # 2. Fallback: HTML schedule table
     for headers, row in table_rows(soup, ["giornata", "squadra di casa", "squadra ospite"]):
         info_col = column(row, headers, "giornata", fallback=0)
         home_team = column(row, headers, "casa", fallback=1)
@@ -186,6 +228,7 @@ def extract_trevisobasket(page, source):
             "sourceUrl": source["url"],
         })
     return records
+
 
 def extract_imoco(page, source):
     soup = BeautifulSoup(page, "html.parser")
@@ -312,48 +355,6 @@ def extract_benettonrugby(page, source):
         })
     return records
 
-def extract_trevisobasket(page, source):
-    """Read Palaverde home games from Lega Basket Serie A's official team calendar."""
-    soup = BeautifulSoup(page, "html.parser")
-    today = datetime.now(ROME).date()
-    records = []
-    v_fields = venue_fields(source.get("venueId", "palaverde"))
-    seen = set()
-
-    for headers, row in table_rows(soup, ["giornata", "squadra di casa", "squadra ospite"]):
-        info_col = column(row, headers, "giornata", fallback=0)
-        home_team = column(row, headers, "casa", fallback=1)
-        result_col = column(row, headers, "risultato", fallback=2)
-        away_team = column(row, headers, "ospite", fallback=3)
-
-        if "treviso" not in normalized(home_team):
-            continue
-        day = event_date(info_col + " " + " ".join(row))
-        if not upcoming(day, today):
-            continue
-
-        round_match = re.search(r"(\d{1,2}\s*°\s*Giornata)", info_col, flags=re.IGNORECASE)
-        round_label = f"Lega Basket Serie A · {round_match.group(1).strip()}" if round_match else "Lega Basket Serie A"
-        kickoff = kickoff_time(result_col + " " + info_col, "19:00")
-        away_clean = away_team.strip(" -–|·")
-        if not away_clean:
-            continue
-
-        dedup_key = (day.isoformat(), normalized(away_clean))
-        if dedup_key in seen:
-            continue
-        seen.add(dedup_key)
-
-        records.append({
-            "title": f"Nutribullet Treviso Basket vs {away_clean}",
-            "startDate": local_start(day, kickoff),
-            "description": round_label,
-            "category": "basket",
-            **v_fields,
-            "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
-            "sourceUrl": source["url"],
-        })
-    return records
 
 def extract_trevisofbc(page, source):
     """Read Stadio Omobono Tenni home matches from Calcio.com's Treviso schedule."""
@@ -363,29 +364,44 @@ def extract_trevisofbc(page, source):
     v_fields = venue_fields(source.get("venueId", "tenni"))
     seen = set()
 
-    for node in soup.find_all(["tr", "li", "div", "article"]):
-        text = re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
-        if not text or len(text) > 260 or "treviso" not in normalized(text):
-            continue
+    # Check JSON-LD SportsEvent tags first if present
+    for obj in extract_jsonld(page, source):
+        title = obj.get("title", "")
+        if normalized(title).startswith("treviso"):
+            records.append({**obj, "category": "calcio", **v_fields, "ticketUrl": "https://trevisocalcio.tv/biglietteria-e-accrediti/"})
+    if records:
+        return records
 
-        day = event_date(text)
+    # Parse Calcio.com match rows
+    for row in soup.find_all("tr"):
+        cells = [cell_text(c) for c in row.find_all(["th", "td"])]
+        if len(cells) < 2:
+            continue
+        row_text = " | ".join(cells)
+        day = event_date(row_text)
         if not upcoming(day, today):
             continue
 
-        # Match home fixture format: "DD/MM/YYYY [HH:MM] Treviso [- / vs] Opponent"
-        m = re.search(
-            r"\b\d{2}/\d{2}/\d{4}\b(?:\s+\d{1,2}[:.]\d{2})?\s+Treviso(?:\s+FBC)?\s+(?:-|–|vs)\s+([A-Za-z0-9À-ÿ' .&-]+?)(?:\s+(?:-:-|\d+\s*:\s*\d+|Serie C|Dettagli|Info)|\s*$)",
-            text,
-            flags=re.IGNORECASE,
-        )
-        if not m:
+        team_cells = [
+            c.strip(" -–|:")
+            for c in cells
+            if re.search(r"[A-Za-zÀ-ÿ]{3,}", c)
+            and not event_date(c)
+            and not re.search(r"\b(serie c|girone|giornata|dettagli|info|rinv)\b", c, flags=re.IGNORECASE)
+        ]
+        if len(team_cells) == 1:
+            parts = re.split(r"\s+(?:-|–|vs)\s+", team_cells[0], maxsplit=1, flags=re.IGNORECASE)
+            if len(parts) == 2:
+                team_cells = parts
+
+        if len(team_cells) < 2:
             continue
 
-        away_team = m.group(1).strip(" -–|·:")
-        if not away_team or normalized(away_team).startswith("treviso"):
+        home_team, away_team = team_cells[0], team_cells[1]
+        if not normalized(home_team).startswith("treviso") or normalized(away_team).startswith("treviso"):
             continue
 
-        kickoff = kickoff_time(text, "15:00")
+        kickoff = kickoff_time(row_text, "15:00")
         dedup_key = (day.isoformat(), normalized(away_team))
         if dedup_key in seen:
             continue
@@ -401,6 +417,7 @@ def extract_trevisofbc(page, source):
             "sourceUrl": source["url"],
         })
     return records
+
 
 def extract_jsonld(page, source):
     soup = BeautifulSoup(page, "html.parser")
@@ -585,8 +602,12 @@ def main():
     results, failures = [], []
     for source in CONFIG["sources"]:
         try:
-            found = extract(fetch_source(source), source)
+            html = fetch_source(source)
+            found = extract(html, source)
             print(f"{source['name']}: {len(found)} event(s)")
+            if not found:
+                preview = re.sub(r"\s+", " ", BeautifulSoup(html, "html.parser").get_text(" ", strip=True))[:250]
+                print(f"  Debug preview ({source['name']}): {preview}")
             results.extend(found)
         except Exception as exc:
             failures.append(f"{source['name']}: {exc}")
