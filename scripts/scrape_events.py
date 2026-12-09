@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 import unicodedata
 from urllib.parse import urlparse
@@ -116,7 +116,7 @@ def column(row, headers, name, fallback=None):
 
 
 def event_date(text):
-    match = re.search(r"\b(\d{2})/(\d{2})/(\d{4})\b", text)
+    match = re.search(r"\b(\d{2})[/.-](\d{2})[/.-](\d{4})\b", text)
     if not match:
         return None
     try:
@@ -145,81 +145,61 @@ def upcoming(day, today):
 
 
 def extract_trevisobasket(page, source):
-    """Read Palaverde home games from Lega Basket Serie A (__NEXT_DATA__ or table)."""
+    """Read Palaverde home games from Lega Basket Serie A's team calendar."""
     soup = BeautifulSoup(page, "html.parser")
     today = datetime.now(ROME).date()
     records = []
     v_fields = venue_fields(source.get("venueId", "palaverde"))
     seen = set()
 
-    # 1. Check Next.js __NEXT_DATA__ JSON payload (used by legabasket.it)
-    next_tag = soup.find("script", id="__NEXT_DATA__")
-    if next_tag and next_tag.string:
-        try:
-            payload = json.loads(next_tag.string)
-            stack = [payload]
-            while stack:
-                cur = stack.pop()
-                if isinstance(cur, list):
-                    stack.extend(cur)
-                elif isinstance(cur, dict):
-                    home = str(cur.get("home_team_name") or cur.get("squadra_casa") or cur.get("homeTeam") or "")
-                    away = str(cur.get("away_team_name") or cur.get("squadra_ospite") or cur.get("awayTeam") or "")
-                    raw_dt = str(cur.get("match_date") or cur.get("data") or cur.get("startDate") or "")
-                    if "treviso" in normalized(home) and away and raw_dt:
-                        day = event_date(raw_dt)
-                        if not day and re.match(r"\d{4}-\d{2}-\d{2}", raw_dt):
-                            day = date.fromisoformat(raw_dt[:10])
-                        if upcoming(day, today):
-                            kickoff = kickoff_time(raw_dt + " " + str(cur.get("match_time") or cur.get("ora") or ""), "19:00")
-                            giornata = str(cur.get("round") or cur.get("giornata") or "").strip()
-                            desc = f"Lega Basket Serie A · {giornata}° Giornata" if giornata.isdigit() else "Lega Basket Serie A"
-                            key = (day.isoformat(), normalized(away))
-                            if key not in seen:
-                                seen.add(key)
-                                records.append({
-                                    "title": f"Nutribullet Treviso Basket vs {away.strip()}",
-                                    "startDate": local_start(day, kickoff),
-                                    "description": desc,
-                                    "category": "basket",
-                                    **v_fields,
-                                    "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
-                                    "sourceUrl": source["url"],
-                                })
-                    stack.extend(cur.values())
-        except (ValueError, TypeError):
-            pass
-
-    if records:
-        return records
-
-    # 2. Fallback: HTML schedule table
-    for headers, row in table_rows(soup, ["giornata", "squadra di casa", "squadra ospite"]):
-        info_col = column(row, headers, "giornata", fallback=0)
-        home_team = column(row, headers, "casa", fallback=1)
-        result_col = column(row, headers, "risultato", fallback=2)
-        away_team = column(row, headers, "ospite", fallback=3)
-
-        if "treviso" not in normalized(home_team):
+    for row in soup.find_all("tr"):
+        cells = [cell_text(c) for c in row.find_all(["th", "td"])]
+        if len(cells) < 3:
             continue
-        day = event_date(info_col + " " + " ".join(row))
+        row_text = " | ".join(cells)
+        day = event_date(row_text)
         if not upcoming(day, today):
             continue
 
-        round_match = re.search(r"(\d{1,2}\s*°\s*Giornata)", info_col, flags=re.IGNORECASE)
-        round_label = f"Lega Basket Serie A · {round_match.group(1).strip()}" if round_match else "Lega Basket Serie A"
-        kickoff = kickoff_time(result_col + " " + info_col, "19:00")
-        away_clean = away_team.strip(" -–|·")
-        if not away_clean:
+        # LBA rows look like: [round+date, home_team, "vs" / "ore HH:MM" / score, away_team, ...]
+        home_team = cells[1]
+        if "treviso" not in normalized(home_team):
             continue
 
-        dedup_key = (day.isoformat(), normalized(away_clean))
+        # Find away team (first team-like cell after home_team that isn't "vs", time, or score)
+        away_team = ""
+        for cell in cells[2:]:
+            c_clean = cell.strip(" -–|·")
+            if not c_clean or normalized(c_clean) in {"vs", "biglietti", "statistiche"}:
+                continue
+            if re.fullmatch(r"(?:ore\s*)?\d{1,2}[:.-]\d{2}(?:\s*-\s*\d{1,3})?", c_clean, flags=re.IGNORECASE):
+                continue
+            if re.search(r"[A-Za-zÀ-ÿ]{3,}", c_clean) and not re.search(r"\b(ore|lbatv|dazn|eurosport)\b", c_clean, flags=re.IGNORECASE):
+                away_team = c_clean
+                break
+
+        if not away_team or "treviso" in normalized(away_team):
+            continue
+
+        round_match = re.search(r"(\d{1,2}\s*°\s*Giornata)", row_text, flags=re.IGNORECASE)
+        round_label = f"Lega Basket Serie A · {round_match.group(1).strip()}" if round_match else "Lega Basket Serie A"
+
+        # LBA server HTML renders US/UTC-shifted tip-off times (e.g. 09:00 -> 18:00 Italy)
+        raw_time = kickoff_time(row_text, "18:00")
+        hr, mn = map(int, raw_time.split(":"))
+        if hr < 12:
+            dt_shifted = datetime.combine(day, time(hr, mn), tzinfo=ROME) + timedelta(hours=9)
+            kickoff = dt_shifted.strftime("%H:%M")
+        else:
+            kickoff = raw_time
+
+        dedup_key = (day.isoformat(), normalized(away_team))
         if dedup_key in seen:
             continue
         seen.add(dedup_key)
 
         records.append({
-            "title": f"Nutribullet Treviso Basket vs {away_clean}",
+            "title": f"Nutribullet Treviso Basket vs {away_team}",
             "startDate": local_start(day, kickoff),
             "description": round_label,
             "category": "basket",
@@ -295,7 +275,6 @@ def extract_benettonrugby(page, source):
                     current_year = int(m_header.group(2))
                     continue
 
-        # Skip outer containers that wrap multiple fixtures together
         if len(re.findall(r"\bvs\b", text, flags=re.IGNORECASE)) != 1:
             continue
         if len(text) > 350 or "stadio monigo" not in text.lower():
@@ -357,58 +336,49 @@ def extract_benettonrugby(page, source):
 
 
 def extract_trevisofbc(page, source):
-    """Read Stadio Omobono Tenni home matches from Calcio.com's Treviso schedule."""
+    """Read Stadio Omobono Tenni home matches from Tuttosport's Treviso schedule."""
     soup = BeautifulSoup(page, "html.parser")
     today = datetime.now(ROME).date()
     records = []
     v_fields = venue_fields(source.get("venueId", "tenni"))
     seen = set()
 
-    # Check JSON-LD SportsEvent tags first if present
-    for obj in extract_jsonld(page, source):
-        title = obj.get("title", "")
-        if normalized(title).startswith("treviso"):
-            records.append({**obj, "category": "calcio", **v_fields, "ticketUrl": "https://trevisocalcio.tv/biglietteria-e-accrediti/"})
-    if records:
-        return records
-
-    # Parse Calcio.com match rows
-    for row in soup.find_all("tr"):
-        cells = [cell_text(c) for c in row.find_all(["th", "td"])]
-        if len(cells) < 2:
+    for node in soup.find_all(["tr", "li", "div", "article"]):
+        text = re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
+        if not text or len(text) > 220 or "treviso" not in normalized(text):
             continue
-        row_text = " | ".join(cells)
-        day = event_date(row_text)
+
+        day = event_date(text)
         if not upcoming(day, today):
             continue
 
-        team_cells = [
-            c.strip(" -–|:")
-            for c in cells
-            if re.search(r"[A-Za-zÀ-ÿ]{3,}", c)
-            and not event_date(c)
-            and not re.search(r"\b(serie c|girone|giornata|dettagli|info|rinv)\b", c, flags=re.IGNORECASE)
-        ]
-        if len(team_cells) == 1:
-            parts = re.split(r"\s+(?:-|–|vs)\s+", team_cells[0], maxsplit=1, flags=re.IGNORECASE)
-            if len(parts) == 2:
-                team_cells = parts
-
-        if len(team_cells) < 2:
+        # Match Tuttosport pattern: "DD.MM.YYYY Treviso HH:MM Opponent [Opponent] Serie C..."
+        m = re.search(
+            r"\b\d{2}[./-]\d{2}[./-]\d{4}\b\s+Treviso(?:\s+FBC)?\s+(\d{1,2}[:.]\d{2})\s+([A-Za-z0-9À-ÿ' .&-]+?)(?:\s+(?:Serie C|Coppa|Amichevoli)|\s*$)",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if not m:
             continue
 
-        home_team, away_team = team_cells[0], team_cells[1]
-        if not normalized(home_team).startswith("treviso") or normalized(away_team).startswith("treviso"):
+        kickoff = kickoff_time(m.group(1), "15:00")
+        away_raw = m.group(2).strip(" -–|·:")
+        # Collapse duplicated logo alt + team label (e.g. "AC Carpi AC Carpi" -> "AC Carpi")
+        words = away_raw.split()
+        half = len(words) // 2
+        if half >= 1 and len(words) % 2 == 0 and words[:half] == words[half:]:
+            away_raw = " ".join(words[:half])
+
+        if not away_raw or normalized(away_raw).startswith("treviso"):
             continue
 
-        kickoff = kickoff_time(row_text, "15:00")
-        dedup_key = (day.isoformat(), normalized(away_team))
+        dedup_key = (day.isoformat(), normalized(away_raw))
         if dedup_key in seen:
             continue
         seen.add(dedup_key)
 
         records.append({
-            "title": f"Treviso FBC vs {away_team}",
+            "title": f"Treviso FBC vs {away_raw}",
             "startDate": local_start(day, kickoff),
             "description": "Serie C · Girone A",
             "category": "calcio",
