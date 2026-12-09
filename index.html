@@ -663,6 +663,63 @@
         a.click();
         URL.revokeObjectURL(a.href);
       }
+      function renderSchema(list) {
+        var existing = document.getElementById('events-schema');
+        if (existing) existing.remove();
+        if (!list || !list.length) return;
+
+        var aff = cfg.affiliates || defaultCfg.affiliates;
+        var graph = list.slice(0, 30).map(function (e) {
+          var v = resolveVenue(e);
+          var cat = eventCategory(e);
+          var isConcert = cat === 'concert';
+          var item = {
+            '@type': isConcert ? 'MusicEvent' : 'SportsEvent',
+            name: localized(e.title),
+            startDate: e.startDate,
+            eventStatus: 'https://schema.org/EventScheduled',
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            location: {
+              '@type': 'Place',
+              name: e.venue || v.name,
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: v.address,
+                addressLocality: v.city,
+                addressRegion: v.province,
+                postalCode: v.postalCode,
+                addressCountry: 'IT'
+              },
+              geo: {
+                '@type': 'GeoCoordinates',
+                latitude: v.latitude,
+                longitude: v.longitude
+              }
+            },
+            offers: {
+              '@type': 'Offer',
+              url: e.ticketUrl || affiliateUrl(aff.tickets, e),
+              availability: 'https://schema.org/InStock',
+              priceCurrency: 'EUR'
+            },
+            organizer: {
+              '@type': 'Organization',
+              name: 'Treviso Sport & Eventi',
+              url: 'https://www.eventitreviso.com'
+            }
+          };
+          if (e.endDate) item.endDate = e.endDate;
+          var desc = localized(e.description);
+          if (desc) item.description = desc;
+          return item;
+        });
+
+        var script = document.createElement('script');
+        script.id = 'events-schema';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+        document.head.appendChild(script);
+      }
 
       function renderEvents() {
         var t = copy[lang];
@@ -714,6 +771,14 @@
             makeIcs(events[Number(ev.currentTarget.dataset.eventIcs)]);
           });
         });
+      }
+      $('events-list').querySelectorAll('[data-event-ics]').forEach(function (link) {
+          link.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            makeIcs(events[Number(ev.currentTarget.dataset.eventIcs)]);
+          });
+        });
+        renderSchema(shown);
       }
 
       function renderModal(event) {
