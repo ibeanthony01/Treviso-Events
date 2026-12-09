@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T17:25:17.870968+00:00",
+  "updatedAt": "2026-12-09T17:28:07.587193+00:00",
   "events": [
     {
       "title": "Benetton Rugby vs Lyon Rugby",
@@ -13,6 +13,19 @@
       "longitude": 12.22138,
       "ticketUrl": "https://benettonrugby.it/tickets/biglietti-partite/",
       "sourceUrl": "https://benettonrugby.it/calendario/prima-squadra-maschile/"
+    },
+    {
+      "title": "Nutribullet Treviso Basket vs Tezenis Verona",
+      "startDate": "2026-12-20T18:00:00+01:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
     },
     {
       "title": "Prosecco DOC A.Carraro Imoco Volley vs Cda Volley Talmassons",
@@ -52,6 +65,19 @@
       "longitude": 12.26254,
       "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
       "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
+    },
+    {
+      "title": "Nutribullet Treviso Basket vs Napoli Basketball",
+      "startDate": "2027-01-10T19:00:00+01:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
     },
     {
       "title": "Prosecco DOC A.Carraro Imoco Volley vs Dresdner SC",
@@ -106,6 +132,19 @@
       "sourceUrl": "https://benettonrugby.it/calendario/prima-squadra-maschile/"
     },
     {
+      "title": "Nutribullet Treviso Basket vs Umana Reyer",
+      "startDate": "2027-01-24T19:00:00+01:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
+    },
+    {
       "title": "Benetton Rugby vs Hollywoodbets Sharks",
       "startDate": "2027-01-30T20:45:00+01:00",
       "description": "United Rugby Championship",
@@ -132,6 +171,19 @@
       "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
     },
     {
+      "title": "Nutribullet Treviso Basket vs Dolomiti Energia Trentino",
+      "startDate": "2027-01-31T19:00:00+01:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
+    },
+    {
       "title": "Prosecco DOC A.Carraro Imoco Volley vs Developres RZESZÓW",
       "startDate": "2027-02-03T20:30:00+01:00",
       "description": "CEV Champions League",
@@ -156,6 +208,19 @@
       "longitude": 12.26254,
       "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
       "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
+    },
+    {
+      "title": "Nutribullet Treviso Basket vs Openjobmetis Varese",
+      "startDate": "2027-02-14T19:00:00+01:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
     },
     {
       "title": "Prosecco DOC A.Carraro Imoco Volley vs Numia Vero Volley Milano",
@@ -197,6 +262,32 @@
       "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
     },
     {
+      "title": "Nutribullet Treviso Basket vs Acqua S.Bernardo Cantù",
+      "startDate": "2027-03-14T19:00:00+01:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
+    },
+    {
+      "title": "Nutribullet Treviso Basket vs Maxima Roma",
+      "startDate": "2027-03-21T19:00:00+01:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
+    },
+    {
       "title": "Benetton Rugby vs Ulster Rugby",
       "startDate": "2027-03-27T20:45:00+01:00",
       "description": "United Rugby Championship",
@@ -210,6 +301,32 @@
       "sourceUrl": "https://benettonrugby.it/calendario/prima-squadra-maschile/"
     },
     {
+      "title": "Nutribullet Treviso Basket vs Pallacanestro Trieste",
+      "startDate": "2027-04-04T19:00:00+02:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
+    },
+    {
+      "title": "Nutribullet Treviso Basket vs Bertram Derthona Tortona",
+      "startDate": "2027-04-18T19:00:00+02:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
+    },
+    {
       "title": "Benetton Rugby vs Cardiff Rugby",
       "startDate": "2027-05-08T20:45:00+02:00",
       "description": "United Rugby Championship",
@@ -221,6 +338,19 @@
       "longitude": 12.22138,
       "ticketUrl": "https://benettonrugby.it/tickets/biglietti-partite/",
       "sourceUrl": "https://benettonrugby.it/calendario/prima-squadra-maschile/"
+    },
+    {
+      "title": "Nutribullet Treviso Basket vs Armani Olimpia Milano",
+      "startDate": "2027-05-09T19:00:00+02:00",
+      "description": "Lega Basket Serie A",
+      "category": "basket",
+      "venueId": "palaverde",
+      "venue": "Palaverde",
+      "location": "Villorba, Treviso",
+      "latitude": 45.72421,
+      "longitude": 12.26254,
+      "ticketUrl": "https://www.vivaticket.com/it/search?q=Treviso%20Basket",
+      "sourceUrl": "https://www.pianetabasket.com/legabasket-serie-a/legabasket-serie-a-ecco-il-calendario-202627-le-principali-date-della-stagione"
     }
   ],
   "sourceFailures": []
