@@ -259,8 +259,12 @@ def extract_benettonrugby(page, source):
                     current_year = int(m_header.group(2))
                     continue
 
-        if len(text) > 450 or "stadio monigo" not in text.lower():
+        # Skip outer containers that wrap multiple fixtures together
+        if len(re.findall(r"\bvs\b", text, flags=re.IGNORECASE)) != 1:
             continue
+        if len(text) > 350 or "stadio monigo" not in text.lower():
+            continue
+
         vs_match = re.search(
             r"Benetton Rugby\s+vs\s+(?:[A-Z]{2,4}\s+)?([A-Za-z0-9À-ÿ' .&-]+?)(?:\s+(?:Hospitality|Acquista|Biglietti|\d{1,2}\s*-\s*\d{1,2})|$)",
             text,
@@ -314,7 +318,6 @@ def extract_benettonrugby(page, source):
             "sourceUrl": source["url"],
         })
     return records
-
 
 def extract_trevisofbc(page, source):
     """Read Stadio Omobono Tenni home matches from Treviso FBC's Serie C calendar."""
