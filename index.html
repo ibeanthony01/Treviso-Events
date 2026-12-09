@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="it"class="scroll-smooth">
+<html lang="it" class="scroll-smooth">
 
 <head>
- <meta name="google-site-verification" content="FH_mjM9t_hgvNmSEg0tXCg_lXIrGVSWuzbmspXw243o" />
+  <meta name="google-site-verification" content="FH_mjM9t_hgvNmSEg0tXCg_lXIrGVSWuzbmspXw243o" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
@@ -23,13 +23,13 @@
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
- <header id="site-header" class="sticky top-0 z-40 bg-slate-900/95 text-white backdrop-blur transition-shadow">
+  <header id="site-header" class="sticky top-0 z-40 bg-slate-900/95 text-white backdrop-blur transition-shadow">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
       <div class="flex items-center gap-3">
         <a href="#main" class="text-lg font-black tracking-tight">TREVISO<span class="text-orange-400">.EVENTI</span></a>
         <span id="header-badge" class="hidden rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-slate-300 md:inline-block">Treviso · Villorba</span>
       </div>
-      <nav id="header-nav" aria-label="Quick navigation" class="hidden items-center gap-5 text-sm font-semibold text-slate-300 sm:flex">
+      <nav id="header-nav" aria-label="Quick navigation" class="hidden items-center gap-5 text-sm font-semibold text-slate-300">
         <a id="nav-events" href="#events-heading" class="hover:text-white">Prossimi eventi</a>
         <a id="nav-guide" href="#getting-here-heading" class="hover:text-white">Come Arrivare</a>
         <a id="nav-faq" href="#faq-heading" class="hover:text-white">FAQ</a>
@@ -52,11 +52,30 @@
 
     <div class="ad-placeholder launch-hidden mb-8 flex items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white text-xs text-slate-400" aria-label="Spazio pubblicitario" data-ad-slot="top">Spazio pubblicitario</div>
 
-    <section aria-labelledby="faq-heading" class="mt-12 border-t border-slate-200 pt-10">
-      <p id="faq-eyebrow" class="text-xs font-bold uppercase tracking-[.18em] text-orange-600">FAQ · Treviso &amp; Villorba</p>
-      <h2 id="faq-heading" class="mt-1 text-2xl font-extrabold text-slate-900">Domande frequenti su partite, concerti e ristoranti</h2>
-      <div id="faq-list" class="mt-5 grid gap-3 md:grid-cols-2"></div>
-    </section>
+    <section aria-labelledby="events-heading">
+      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="events-heading" class="text-2xl font-extrabold text-slate-900 sm:text-3xl">Prossimi eventi</h2>
+        <p id="event-count" class="text-sm font-semibold text-slate-500"></p>
+      </div>
+
+      <div class="mb-6 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="month-prev" type="button" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-lg font-bold hover:border-slate-900" aria-label="Mese precedente">‹</button>
+            <h3 id="calendar-title" class="min-w-44 text-center text-lg font-extrabold text-slate-900"></h3>
+            <button id="month-next" type="button" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-lg font-bold hover:border-slate-900" aria-label="Mese successivo">›</button>
+            <button id="month-today" type="button" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:border-slate-900">Oggi</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="show-all" type="button" class="hidden rounded-full bg-orange-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-orange-700">Mostra tutti</button>
+            <a id="ics-link" href="./events.ics" class="text-sm font-bold text-slate-900 underline decoration-orange-500 decoration-2 underline-offset-4 hover:text-orange-600">Aggiungi al Calendario (.ics)</a>
+          </div>
+        </div>
+        <p id="calendar-hint" class="mb-3 text-xs font-medium text-slate-500">Seleziona un giorno evidenziato per vedere gli eventi.</p>
+        <div id="calendar-weekdays" class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-400"></div>
+        <div id="calendar-grid" class="mt-1 grid grid-cols-7 gap-1"></div>
+      </div>
+
       <div class="mb-6 space-y-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <span id="venue-filter-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">Luogo:</span>
@@ -91,27 +110,11 @@
       <h2 id="getting-here-heading" class="mb-6 text-2xl font-extrabold text-slate-900 sm:text-3xl">Info Utili · Come Arrivare</h2>
       <div id="getting-here-sections" class="space-y-8"></div>
     </section>
-    <section aria-labelledby="faq-heading" class="mt-12 border-t border-slate-200 pt-10">
-      <p class="text-xs font-bold uppercase tracking-[.18em] text-orange-600">FAQ · Treviso &amp; Villorba</p>
+
+    <section aria-labelledby="faq-heading" class="mb-10 mt-12 border-t border-slate-200 pt-10">
+      <p id="faq-eyebrow" class="text-xs font-bold uppercase tracking-[.18em] text-orange-600">FAQ · Treviso &amp; Villorba</p>
       <h2 id="faq-heading" class="mt-1 text-2xl font-extrabold text-slate-900">Domande frequenti su partite, concerti e ristoranti</h2>
-      <div class="mt-5 grid gap-3 md:grid-cols-2">
-        <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <summary class="cursor-pointer font-bold text-slate-900">Quali eventi ci sono oggi al Palaverde di Villorba?</summary>
-          <p class="mt-2 text-sm leading-6 text-slate-600">Nel calendario aggiornato settimanalmente trovi tutte le prossime partite di Nutribullet Treviso Basket, Prosecco DOC Imoco Volley Conegliano e i concerti al Palaverde di Via Marconi 10, Villorba.</p>
-        </details>
-        <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <summary class="cursor-pointer font-bold text-slate-900">Dove mangiare vicino al Palaverde prima o dopo la partita?</summary>
-          <p class="mt-2 text-sm leading-6 text-slate-600">Tra i locali più apprezzati vicino al Palaverde ci sono Ristorante Pizzeria Faville, Pizzamore in Via Roma e Pizzeria Da Renzo a Villorba, tutti facilmente raggiungibili in pochi minuti d'auto.</p>
-        </details>
-        <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <summary class="cursor-pointer font-bold text-slate-900">Dove parcheggiare per le partite allo Stadio Monigo e Stadio Tenni?</summary>
-          <p class="mt-2 text-sm leading-6 text-slate-600">Allo Stadio Comunale di Monigo sono disponibili ampi parcheggi lungo Viale Olimpia; per lo Stadio Omobono Tenni si consiglia Piazza delle Istituzioni / Appiani a pochi minuti a piedi.</p>
-        </details>
-        <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <summary class="cursor-pointer font-bold text-slate-900">Dove trovare ristoranti e osterie vicino allo Stadio Monigo e Tenni?</summary>
-          <p class="mt-2 text-sm leading-6 text-slate-600">Vicino a Monigo spicca Osteria Perbacco; vicino allo Stadio Tenni trovi Bar Allo Stadio in Via Ugo Foscolo, Ristorantino L'Invito e la storica Trattoria Toni del Spin in centro a Treviso.</p>
-        </details>
-      </div>
+      <div id="faq-list" class="mt-5 grid gap-3 md:grid-cols-2"></div>
     </section>
 
     <footer class="border-t border-slate-200 pt-6 text-sm text-slate-500">
