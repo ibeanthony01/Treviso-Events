@@ -635,7 +635,7 @@
             return hasValidDate(event) && dateKey(new Date(event.startDate)) === key && matchesCurrentFilters(event);
           });
           var categories = Array.from(new Set(dayEvents.map(eventCategory))).filter(function (c) { return c !== 'all'; });
-          var hasEvents = dayEvents.length > 0;
+          vvar hasEvents = inMonth && dayEvents.length > 0;
           var active = key === selectedDate;
           var isToday = key === today;
           var muted = !inMonth ? 'opacity-35' : (isPastDay ? 'opacity-50' : '');
