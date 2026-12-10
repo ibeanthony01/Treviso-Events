@@ -34,7 +34,10 @@
         <a id="nav-guide" href="#getting-here-heading" class="hover:text-white">Come Arrivare</a>
         <a id="nav-faq" href="#faq-heading" class="hover:text-white">FAQ</a>
       </nav>
-      <button id="lang-toggle" class="rounded-full border border-white/30 px-4 py-1.5 text-sm font-semibold hover:bg-white/10" aria-label="Switch language">English</button>
+      <div id="lang-switch" role="group" aria-label="Language selector" class="inline-flex items-center rounded-full border border-white/25 bg-white/5 p-0.5 text-xs font-extrabold">
+        <button type="button" data-lang="it" aria-pressed="true" class="rounded-full bg-orange-500 px-3 py-1 text-white transition">ITA</button>
+        <button type="button" data-lang="en" aria-pressed="false" class="rounded-full px-3 py-1 text-slate-300 transition hover:text-white">ENG</button>
+      </div>
     </div>
   </header>
 
@@ -67,7 +70,7 @@
             <button id="month-today" type="button" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:border-slate-900">Oggi</button>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <button id="show-all" type="button" class="hidden rounded-full bg-orange-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-orange-700">Mostra tutti</button>
+            <button id="show-all" type="button" class="rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-200">Mostra tutta la stagione</button>
             <a id="ics-link" href="./events.ics" class="text-sm font-bold text-slate-900 underline decoration-orange-500 decoration-2 underline-offset-4 hover:text-orange-600">Aggiungi al Calendario (.ics)</a>
           </div>
         </div>
@@ -89,6 +92,12 @@
 
       <div id="events-list" class="grid gap-4 md:grid-cols-2"></div>
       <p id="empty-state" class="hidden rounded-2xl bg-white p-8 text-center text-slate-600">Nessun evento in programma con questi filtri. Prova a selezionare tutti i luoghi o eventi!</p>
+
+      <div id="events-pagination" class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <button id="list-prev-month" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-sm hover:border-slate-900">← Mese precedente</button>
+        <button id="list-toggle-all" type="button" class="text-sm font-bold text-slate-600 underline decoration-orange-500 decoration-2 underline-offset-4 hover:text-slate-900">Mostra tutta la stagione</button>
+        <button id="list-next-month" type="button" class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-orange-600">Mese successivo →</button>
+      </div>
     </section>
 
     <div class="ad-placeholder launch-hidden my-8 flex items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white text-xs text-slate-400" aria-label="Spazio pubblicitario" data-ad-slot="between-events">Spazio pubblicitario</div>
@@ -122,6 +131,11 @@
       <p class="mt-2">Palaverde · Stadio Monigo · Stadio Omobono Tenni — Treviso &amp; Villorba (TV)</p>
     </footer>
   </main>
+
+  <button id="back-to-top" type="button" aria-label="Torna su" class="fixed bottom-5 right-5 z-40 hidden items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-white/15 transition hover:bg-orange-600">
+    <span>↑</span>
+    <span id="back-to-top-label">Torna su</span>
+  </button>
 
   <dialog id="event-dialog" class="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl border-0 bg-white p-0 text-slate-900 shadow-2xl">
     <article class="p-6 sm:p-8">
@@ -197,7 +211,7 @@
             { id: 'calcio', label: 'Calcio' },
             { id: 'concert', label: 'Concerti' }
           ],
-          empty: 'Nessun evento in programma con questi filtri. Prova a selezionare tutti i luoghi o eventi!',
+          empty: 'Nessun evento in programma per questo mese con questi filtri. Prova il mese successivo o mostra tutta la stagione!',
           partner: 'Partner Locale',
           sponsorTitle: 'Promuovi la tua attività',
           sponsorCopy: 'Raggiungi tifosi e visitatori degli impianti di Treviso e Villorba con uno spazio in evidenza nel calendario.',
@@ -209,10 +223,17 @@
           openMap: 'Apri mappa →',
           add: 'Aggiungi al Calendario',
           noDate: 'Data da confermare',
-          count: function (n) { return n + ' ' + (n === 1 ? 'evento' : 'eventi') + ' in programma'; },
+          count: function (n, scopeLabel) {
+            return n + ' ' + (n === 1 ? 'evento' : 'eventi') + (scopeLabel ? ' · ' + scopeLabel : ' in programma');
+          },
           basket: 'Basket', volley: 'Volley', rugby: 'Rugby', calcio: 'Calcio', concert: 'Concerti', event: 'Evento',
-          calendarHint: 'Seleziona un giorno evidenziato per vedere gli eventi.',
-          showAll: 'Mostra tutti', today: 'Oggi', previousMonth: 'Mese precedente', nextMonth: 'Mese successivo',
+          calendarHint: 'Seleziona un giorno evidenziato per filtrare, oppure scorri gli eventi del mese.',
+          showSeason: 'Mostra tutta la stagione',
+          showMonthOnly: 'Solo mese corrente',
+          prevMonthBtn: '← Mese precedente',
+          nextMonthBtn: function (label) { return 'Mese successivo (' + label + ') →'; },
+          backToTop: 'Torna su',
+          today: 'Oggi', previousMonth: 'Mese precedente', nextMonth: 'Mese successivo',
           close: 'Chiudi', map: 'Apri in Google Maps →', noDescription: 'Nessuna descrizione disponibile.',
           modalDate: function (d) {
             return new Intl.DateTimeFormat('it-IT', {
@@ -255,7 +276,7 @@
             { id: 'calcio', label: 'Football' },
             { id: 'concert', label: 'Concerts' }
           ],
-          empty: 'No upcoming events match these filters. Try selecting all venues or events!',
+          empty: 'No events scheduled this month with these filters. Try the next month or show the full season!',
           partner: 'Local Partner',
           sponsorTitle: 'Promote your business',
           sponsorCopy: 'Reach fans and visitors across Treviso and Villorba venues with a featured spot in the calendar.',
@@ -267,10 +288,17 @@
           openMap: 'Open map →',
           add: 'Add to Calendar',
           noDate: 'Date to be confirmed',
-          count: function (n) { return n + ' upcoming event' + (n === 1 ? '' : 's'); },
+          count: function (n, scopeLabel) {
+            return n + ' upcoming event' + (n === 1 ? '' : 's') + (scopeLabel ? ' · ' + scopeLabel : '');
+          },
           basket: 'Basketball', volley: 'Volleyball', rugby: 'Rugby', calcio: 'Football', concert: 'Concerts', event: 'Event',
-          calendarHint: 'Choose a highlighted day to see its events.',
-          showAll: 'Show all', today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month',
+          calendarHint: 'Choose a highlighted day to filter, or browse this month’s schedule below.',
+          showSeason: 'Show full season',
+          showMonthOnly: 'Current month only',
+          prevMonthBtn: '← Previous month',
+          nextMonthBtn: function (label) { return 'Next month (' + label + ') →'; },
+          backToTop: 'Back to top',
+          today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month',
           close: 'Close', map: 'Open in Google Maps →', noDescription: 'No description available.',
           modalDate: function (d) {
             return new Intl.DateTimeFormat('en-GB', {
@@ -393,7 +421,7 @@
         concert: 'bg-rose-100 text-rose-900',
         all: 'bg-slate-100 text-slate-800'
       };
-      var lang = 'it', selected = 'all', selectedVenue = 'all', selectedDate = null, selectedMonth = null, events = [], cfg = defaultCfg, activeModalEvent = null;
+      var lang = 'it', selected = 'all', selectedVenue = 'all', selectedDate = null, selectedMonth = null, showAllSeason = false, events = [], cfg = defaultCfg, activeModalEvent = null;
 
       function escapeHtml(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -453,13 +481,36 @@
       }
       function todayKey() { return dateKey(new Date()); }
       function hasValidDate(event) { return event && event.startDate && Number.isFinite(new Date(event.startDate).getTime()); }
+      function formatMonthTitle(ym) {
+        var label = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(keyDate(ym + '-01'));
+        return lang === 'it' ? label.replace(/^./, function (l) { return l.toLocaleUpperCase('it-IT'); }) : label;
+      }
+      function adjacentMonth(ym, delta) {
+        var parts = ym.split('-').map(Number);
+        return new Date(Date.UTC(parts[0], parts[1] - 1 + delta, 1)).toISOString().slice(0, 7);
+      }
       function matchesCurrentFilters(e) {
         return (selectedVenue === 'all' || eventVenueId(e) === selectedVenue) &&
                (selected === 'all' || eventCategory(e) === selected);
       }
       function listForFilters() {
         return events.filter(function (e) {
-          return (!selectedDate || (hasValidDate(e) && dateKey(new Date(e.startDate)) === selectedDate)) && matchesCurrentFilters(e);
+          if (!matchesCurrentFilters(e)) return false;
+          if (!hasValidDate(e)) return true;
+          var key = dateKey(new Date(e.startDate));
+          if (selectedDate) return key === selectedDate;
+          if (!showAllSeason) return key.slice(0, 7) === selectedMonth;
+          return true;
+        });
+      }
+
+      function updateLangSwitchUI() {
+        $('lang-switch').querySelectorAll('button[data-lang]').forEach(function (btn) {
+          var active = btn.dataset.lang === lang;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'rounded-full bg-orange-500 px-3 py-1 text-white shadow-sm transition'
+            : 'rounded-full px-3 py-1 text-slate-300 transition hover:text-white';
         });
       }
 
@@ -511,9 +562,9 @@
       function setLanguage(next) {
         lang = next;
         document.documentElement.lang = lang;
+        updateLangSwitchUI();
         var t = copy[lang];
         var sponsor = cfg.sponsor || defaultCfg.sponsor;
-        $('lang-toggle').textContent = lang === 'it' ? 'English' : 'Italiano';
         $('hero-title').textContent = t.hero;
         $('hero-copy').textContent = t.intro;
         $('eyebrow').textContent = t.eyebrow;
@@ -522,6 +573,8 @@
         $('getting-here-heading').textContent = t.gettingHereMain;
         $('nav-events').textContent = t.navEvents;
         $('nav-guide').textContent = t.navGuide;
+        $('back-to-top-label').textContent = t.backToTop;
+        $('back-to-top').setAttribute('aria-label', t.backToTop);
         $('faq-eyebrow').textContent = t.faqEyebrow;
         $('faq-heading').textContent = t.faqHeading;
         $('faq-list').innerHTML = t.faqs.map(function (item) {
@@ -540,7 +593,6 @@
         $('sponsor-link').href = sponsor.url || '#';
         $('footer-copy').textContent = t.footer;
         $('calendar-hint').textContent = t.calendarHint;
-        $('show-all').textContent = t.showAll;
         $('month-today').textContent = t.today;
         $('month-prev').setAttribute('aria-label', t.previousMonth);
         $('month-next').setAttribute('aria-label', t.nextMonth);
@@ -559,8 +611,7 @@
         var year = monthStart.getUTCFullYear();
         var month = monthStart.getUTCMonth();
         var daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-        var monthLabel = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(monthStart);
-        $('calendar-title').textContent = lang === 'it' ? monthLabel.replace(/^./, function (l) { return l.toLocaleUpperCase('it-IT'); }) : monthLabel;
+        $('calendar-title').textContent = formatMonthTitle(selectedMonth);
         var weekdays = lang === 'it' ? ['LUN', 'MAR', 'MER', 'GIO', 'VEN', 'SAB', 'DOM'] : ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
         $('calendar-weekdays').style.gridTemplateColumns = 'repeat(7,minmax(0,1fr))';
         $('calendar-grid').style.gridTemplateColumns = 'repeat(7,minmax(0,1fr))';
@@ -598,8 +649,13 @@
         $('calendar-grid').innerHTML = cells.join('');
         $('calendar-grid').querySelectorAll('button[data-day]').forEach(function (button) {
           button.addEventListener('click', function () {
-            selectedDate = button.dataset.day;
-            selectedMonth = selectedDate.slice(0, 7);
+            if (selectedDate === button.dataset.day) {
+              selectedDate = null;
+            } else {
+              selectedDate = button.dataset.day;
+              selectedMonth = selectedDate.slice(0, 7);
+              showAllSeason = false;
+            }
             renderCalendar();
             renderEvents();
             requestAnimationFrame(function () {
@@ -608,7 +664,10 @@
             });
           });
         });
-        $('show-all').classList.toggle('hidden', !selectedDate);
+        $('show-all').textContent = showAllSeason ? copy[lang].showMonthOnly : copy[lang].showSeason;
+        $('show-all').className = showAllSeason
+          ? 'rounded-full bg-orange-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-orange-700'
+          : 'rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-200';
       }
 
       function renderFilters() {
@@ -726,7 +785,10 @@
         var t = copy[lang];
         var shown = listForFilters();
         var aff = cfg.affiliates || defaultCfg.affiliates;
-        $('event-count').textContent = t.count(shown.length);
+        var scopeLabel = selectedDate
+          ? new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(keyDate(selectedDate))
+          : (showAllSeason ? '' : formatMonthTitle(selectedMonth));
+        $('event-count').textContent = t.count(shown.length, scopeLabel);
         $('empty-state').classList.toggle('hidden', shown.length > 0);
         $('events-list').innerHTML = shown.map(function (e) {
           var index = events.indexOf(e);
@@ -772,7 +834,15 @@
             makeIcs(events[Number(ev.currentTarget.dataset.eventIcs)]);
           });
         });
-        renderSchema(shown);
+
+        var nextMonthYm = adjacentMonth(selectedMonth, 1);
+        $('list-prev-month').textContent = t.prevMonthBtn;
+        $('list-next-month').textContent = t.nextMonthBtn(formatMonthTitle(nextMonthYm));
+        $('list-toggle-all').textContent = showAllSeason ? t.showMonthOnly : t.showSeason;
+        $('list-prev-month').classList.toggle('invisible', showAllSeason);
+        $('list-next-month').classList.toggle('invisible', showAllSeason);
+
+        renderSchema(events);
       }
 
       function renderModal(event) {
@@ -807,29 +877,56 @@
         $('event-dialog').showModal();
       }
 
-      function shiftMonth(amount) {
-        var parts = selectedMonth.split('-').map(Number);
-        selectedMonth = new Date(Date.UTC(parts[0], parts[1] - 1 + amount, 1)).toISOString().slice(0, 7);
+      function shiftMonth(amount, scrollToEvents) {
+        selectedMonth = adjacentMonth(selectedMonth, amount);
         selectedDate = null;
+        showAllSeason = false;
+        renderCalendar();
+        renderEvents();
+        if (scrollToEvents) {
+          requestAnimationFrame(function () {
+            $('events-heading').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+
+      function toggleSeasonScope() {
+        if (selectedDate) {
+          selectedDate = null;
+          showAllSeason = false;
+        } else {
+          showAllSeason = !showAllSeason;
+        }
         renderCalendar();
         renderEvents();
       }
 
-      $('lang-toggle').addEventListener('click', function () { setLanguage(lang === 'it' ? 'en' : 'it'); });
-      $('month-prev').addEventListener('click', function () { shiftMonth(-1); });
-      $('month-next').addEventListener('click', function () { shiftMonth(1); });
-      $('month-today').addEventListener('click', function () { selectedMonth = todayKey().slice(0, 7); selectedDate = null; renderCalendar(); renderEvents(); });
-      $('show-all').addEventListener('click', function () { selectedDate = null; renderCalendar(); renderEvents(); });
+      $('lang-switch').querySelectorAll('button[data-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.dataset.lang !== lang) setLanguage(btn.dataset.lang);
+        });
+      });
+      $('month-prev').addEventListener('click', function () { shiftMonth(-1, false); });
+      $('month-next').addEventListener('click', function () { shiftMonth(1, false); });
+      $('month-today').addEventListener('click', function () { selectedMonth = todayKey().slice(0, 7); selectedDate = null; showAllSeason = false; renderCalendar(); renderEvents(); });
+      $('show-all').addEventListener('click', toggleSeasonScope);
+      $('list-prev-month').addEventListener('click', function () { shiftMonth(-1, true); });
+      $('list-next-month').addEventListener('click', function () { shiftMonth(1, true); });
+      $('list-toggle-all').addEventListener('click', toggleSeasonScope);
+      $('back-to-top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
       $('modal-close').addEventListener('click', function () { $('event-dialog').close(); });
       $('event-dialog').addEventListener('close', function () { activeModalEvent = null; });
       $('event-dialog').addEventListener('click', function (ev) { if (ev.target === $('event-dialog')) $('event-dialog').close(); });
       window.addEventListener('scroll', function () {
         var scrolled = window.scrollY > 180;
+        var showTop = window.scrollY > 450;
         $('site-header').classList.toggle('shadow-md', scrolled);
         $('header-nav').classList.toggle('sm:flex', scrolled);
         $('header-badge').textContent = scrolled
           ? ($('event-count').textContent || copy[lang].eyebrow)
           : copy[lang].eyebrow;
+        $('back-to-top').classList.toggle('hidden', !showTop);
+        $('back-to-top').classList.toggle('inline-flex', showTop);
       }, { passive: true });
 
       async function init() {
