@@ -74,7 +74,7 @@
             <a id="ics-link" href="./events.ics" class="text-sm font-bold text-slate-900 underline decoration-orange-500 decoration-2 underline-offset-4 hover:text-orange-600">Aggiungi al Calendario (.ics)</a>
           </div>
         </div>
-        <p id="calendar-hint" class="mb-3 text-xs font-medium text-slate-500">Seleziona un giorno evidenziato per vedere gli eventi.</p>
+        <p id="calendar-hint" class="mb-3 text-xs font-medium text-slate-500">Seleziona un giorno evidenziato per filtrare, oppure scorri gli eventi del mese.</p>
         <div id="calendar-weekdays" class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-400"></div>
         <div id="calendar-grid" class="mt-1 grid grid-cols-7 gap-1"></div>
       </div>
@@ -91,7 +91,7 @@
       </div>
 
       <div id="events-list" class="grid gap-4 md:grid-cols-2"></div>
-      <p id="empty-state" class="hidden rounded-2xl bg-white p-8 text-center text-slate-600">Nessun evento in programma con questi filtri. Prova a selezionare tutti i luoghi o eventi!</p>
+      <p id="empty-state" class="hidden rounded-2xl bg-white p-8 text-center text-slate-600">Nessun evento in programma per questo mese con questi filtri. Prova il mese successivo o mostra tutta la stagione!</p>
 
       <div id="events-pagination" class="mt-6 flex flex-wrap items-center justify-between gap-3">
         <button id="list-prev-month" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-sm hover:border-slate-900">← Mese precedente</button>
@@ -480,6 +480,7 @@
         return d.toISOString().slice(0, 10);
       }
       function todayKey() { return dateKey(new Date()); }
+      function currentMonthKey() { return todayKey().slice(0, 7); }
       function hasValidDate(event) { return event && event.startDate && Number.isFinite(new Date(event.startDate).getTime()); }
       function formatMonthTitle(ym) {
         var label = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(keyDate(ym + '-01'));
@@ -607,6 +608,10 @@
 
       function renderCalendar() {
         var today = todayKey();
+        var atCurrentMonth = selectedMonth <= currentMonthKey();
+        $('month-prev').disabled = atCurrentMonth;
+        $('month-prev').classList.toggle('invisible', atCurrentMonth);
+
         var monthStart = keyDate(selectedMonth + '-01');
         var year = monthStart.getUTCFullYear();
         var month = monthStart.getUTCMonth();
@@ -624,6 +629,7 @@
           var key = datePlusDays(firstDate, i);
           var date = keyDate(key);
           var inMonth = date.getUTCMonth() === month;
+          var isPastDay = key < today;
           var dayEvents = events.filter(function (event) {
             return hasValidDate(event) && dateKey(new Date(event.startDate)) === key && matchesCurrentFilters(event);
           });
@@ -631,19 +637,24 @@
           var hasEvents = dayEvents.length > 0;
           var active = key === selectedDate;
           var isToday = key === today;
-          var muted = inMonth ? '' : 'opacity-40';
+          var muted = !inMonth ? 'opacity-35' : (isPastDay ? 'opacity-50' : '');
           var label = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
-          var base = hasEvents ? 'bg-slate-900 text-white hover:bg-slate-800' : (inMonth ? 'bg-slate-50 text-slate-500 hover:bg-slate-100' : 'bg-transparent text-slate-300 hover:bg-slate-50');
-          var ring = active ? 'ring-2 ring-orange-500 ring-offset-1' : (isToday ? 'ring-1 ring-slate-300' : '');
+          var base = hasEvents
+            ? 'bg-slate-900 text-white hover:bg-slate-800'
+            : (inMonth ? (isPastDay ? 'bg-slate-100/70 text-slate-400' : 'bg-slate-50 text-slate-500') : 'bg-transparent text-slate-300');
+          var ring = active ? 'ring-2 ring-orange-500 ring-offset-1' : (isToday ? 'ring-2 ring-orange-400/75' : '');
           var dots = categories.length
             ? '<span class="mt-0.5 flex h-1.5 items-center justify-center gap-0.5">' + categories.slice(0, 4).map(function (category) { return '<i class="h-1.5 w-1.5 rounded-full ' + (dotClass[category] || 'bg-white') + '"></i>'; }).join('') + '</span>'
             : '<span class="mt-0.5 block h-1.5"></span>';
+          var dayNumHtml = isPastDay && inMonth
+            ? '<span class="line-through decoration-slate-400/80">' + date.getUTCDate() + '</span>'
+            : '<span>' + date.getUTCDate() + '</span>';
           cells.push(
             '<button type="button" data-day="' + key + '" ' + (hasEvents ? '' : 'disabled') +
             ' aria-label="' + escapeHtml(label) + (hasEvents ? ', ' + dayEvents.length + ' ' + (lang === 'it' ? 'eventi' : 'events') : '') + '"' +
             ' aria-pressed="' + active + '" ' + (isToday ? 'aria-current="date"' : '') +
             ' class="flex min-h-11 flex-col items-center justify-center rounded-xl text-sm font-bold transition ' + base + ' ' + ring + ' ' + muted + ' disabled:cursor-default">' +
-            '<span>' + date.getUTCDate() + '</span>' + dots + '</button>'
+            dayNumHtml + dots + '</button>'
           );
         }
         $('calendar-grid').innerHTML = cells.join('');
@@ -835,11 +846,12 @@
           });
         });
 
+        var atCurrentMonth = selectedMonth <= currentMonthKey();
         var nextMonthYm = adjacentMonth(selectedMonth, 1);
         $('list-prev-month').textContent = t.prevMonthBtn;
         $('list-next-month').textContent = t.nextMonthBtn(formatMonthTitle(nextMonthYm));
         $('list-toggle-all').textContent = showAllSeason ? t.showMonthOnly : t.showSeason;
-        $('list-prev-month').classList.toggle('invisible', showAllSeason);
+        $('list-prev-month').classList.toggle('invisible', showAllSeason || atCurrentMonth);
         $('list-next-month').classList.toggle('invisible', showAllSeason);
 
         renderSchema(events);
@@ -878,7 +890,9 @@
       }
 
       function shiftMonth(amount, scrollToEvents) {
-        selectedMonth = adjacentMonth(selectedMonth, amount);
+        var target = adjacentMonth(selectedMonth, amount);
+        if (target < currentMonthKey()) target = currentMonthKey();
+        selectedMonth = target;
         selectedDate = null;
         showAllSeason = false;
         renderCalendar();
@@ -908,7 +922,7 @@
       });
       $('month-prev').addEventListener('click', function () { shiftMonth(-1, false); });
       $('month-next').addEventListener('click', function () { shiftMonth(1, false); });
-      $('month-today').addEventListener('click', function () { selectedMonth = todayKey().slice(0, 7); selectedDate = null; showAllSeason = false; renderCalendar(); renderEvents(); });
+      $('month-today').addEventListener('click', function () { selectedMonth = currentMonthKey(); selectedDate = null; showAllSeason = false; renderCalendar(); renderEvents(); });
       $('show-all').addEventListener('click', toggleSeasonScope);
       $('list-prev-month').addEventListener('click', function () { shiftMonth(-1, true); });
       $('list-next-month').addEventListener('click', function () { shiftMonth(1, true); });
@@ -930,7 +944,7 @@
       }, { passive: true });
 
       async function init() {
-        selectedMonth = todayKey().slice(0, 7);
+        selectedMonth = currentMonthKey();
         try {
           var c = await fetch('./venue.json');
           if (c.ok) {
