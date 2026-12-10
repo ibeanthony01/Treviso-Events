@@ -735,20 +735,46 @@
         URL.revokeObjectURL(a.href);
       }
 
+      function addTwoHoursIso(iso) {
+        var m = String(iso || '').match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?([+-]\d{2}:\d{2}|Z)?$/);
+        if (!m) return null;
+        var dt = new Date(Date.UTC(
+          Number(m[1].slice(0, 4)),
+          Number(m[1].slice(5, 7)) - 1,
+          Number(m[1].slice(8, 10)),
+          Number(m[2]) + 2,
+          Number(m[3]),
+          Number(m[4] || 0)
+        ));
+        return dt.toISOString().slice(0, 19) + (m[5] || '+01:00');
+      }
+
       function renderSchema(list) {
         var existing = document.getElementById('events-schema');
         if (existing) existing.remove();
-        if (!list || !list.length) return;
+        var upcomingList = (list || []).filter(function (e) { return !isPastEvent(e); });
+        if (!upcomingList.length) return;
 
         var aff = cfg.affiliates || defaultCfg.affiliates;
-        var graph = list.slice(0, 30).map(function (e) {
+        var validFromFallback = (cfg && cfg.updatedAt) || new Date().toISOString();
+        var graph = upcomingList.slice(0, 30).map(function (e) {
           var v = resolveVenue(e);
           var cat = eventCategory(e);
           var isConcert = cat === 'concert';
+          var titleStr = localized(e.title);
+          var parts = titleStr.split(/\s+vs\s+/i);
+          var performerType = isConcert ? 'MusicGroup' : 'SportsTeam';
+          var performers = parts.length === 2
+            ? parts.map(function (name) { return { '@type': performerType, name: name.trim() }; })
+            : [{ '@type': performerType, name: titleStr }];
+
           var item = {
             '@type': isConcert ? 'MusicEvent' : 'SportsEvent',
-            name: localized(e.title),
+            name: titleStr,
             startDate: e.startDate,
+            endDate: e.endDate || addTwoHoursIso(e.startDate) || e.startDate,
+            image: ['https://www.eventitreviso.com/favicon.svg'],
+            performer: performers,
             eventStatus: 'https://schema.org/EventScheduled',
             eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
             location: {
@@ -772,7 +798,8 @@
               '@type': 'Offer',
               url: e.ticketUrl || affiliateUrl(aff.tickets, e),
               availability: 'https://schema.org/InStock',
-              priceCurrency: 'EUR'
+              priceCurrency: 'EUR',
+              validFrom: validFromFallback
             },
             organizer: {
               '@type': 'Organization',
@@ -780,7 +807,6 @@
               url: 'https://www.eventitreviso.com'
             }
           };
-          if (e.endDate) item.endDate = e.endDate;
           var desc = localized(e.description);
           if (desc) item.description = desc;
           return item;
