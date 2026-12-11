@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='32' fill='%23ffffff'%3ET%3Ctspan fill='%23fb923c'%3E.%3C/tspan%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>Treviso Sport &amp; Eventi | Palaverde, Stadio Monigo e Stadio Tenni</title>
   <meta name="description" content="Calendario aggiornato di sport e concerti a Treviso e Villorba: Palaverde (basket e volley), Stadio Monigo (Benetton Rugby) e Stadio Omobono Tenni (Treviso calcio).">
   <meta name="robots" content="index,follow">
@@ -24,7 +24,7 @@
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
- <header id="site-header" class="sticky top-0 z-40 border-b border-white/15 bg-slate-900 text-white transition-shadow">
+  <header id="site-header" class="sticky top-0 z-40 border-b border-white/15 bg-slate-900 text-white transition-shadow">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
       <div class="flex items-center gap-3">
         <a href="#main" class="text-lg font-black tracking-tight">TREVISO<span class="text-orange-400">.EVENTI</span></a>
@@ -34,6 +34,7 @@
         <a id="nav-events" href="#events-heading" class="hover:text-white">Prossimi eventi</a>
         <a id="nav-guide" href="#getting-here-heading" class="hover:text-white">Come Arrivare</a>
         <a id="nav-faq" href="#faq-heading" class="hover:text-white">FAQ</a>
+        <a id="nav-partner" href="#sponsor-section" class="text-orange-400 hover:text-orange-300">Partner</a>
       </nav>
       <div id="lang-switch" role="group" aria-label="Language selector" class="inline-flex items-center rounded-full border border-white/25 bg-white/5 p-0.5 text-xs font-extrabold">
         <button type="button" data-lang="it" aria-pressed="true" class="rounded-full bg-orange-500 px-3 py-1 text-white transition">ITA</button>
@@ -58,7 +59,7 @@
 
     <section aria-labelledby="events-heading">
       <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="events-heading" class="text-2xl font-extrabold text-slate-900 sm:text-3xl">Prossimi eventi</h2>
+        <h2 id="events-heading" class="scroll-mt-20 text-2xl font-extrabold text-slate-900 sm:text-3xl">Prossimi eventi</h2>
         <p id="event-count" class="text-sm font-semibold text-slate-500"></p>
       </div>
 
@@ -103,32 +104,35 @@
 
     <div class="ad-placeholder launch-hidden my-8 flex items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white text-xs text-slate-400" aria-label="Spazio pubblicitario" data-ad-slot="between-events">Spazio pubblicitario</div>
 
-    <aside class="launch-hidden my-10 rounded-3xl bg-slate-900 p-6 text-white sm:p-9">
-      <p id="sponsor-eyebrow" class="text-sm font-bold uppercase tracking-widest text-orange-400">Partner Locale</p>
-      <div class="mt-3 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-        <div>
-          <h2 id="sponsor-title" class="text-2xl font-extrabold">Promuovi la tua attività</h2>
-          <p id="sponsor-copy" class="mt-2 max-w-xl text-slate-300">Raggiungi tifosi e visitatori degli impianti di Treviso e Villorba con uno spazio in evidenza nel calendario.</p>
-        </div>
-        <a id="sponsor-link" class="shrink-0 rounded-xl bg-orange-500 px-5 py-3 text-center font-extrabold text-white hover:bg-orange-600">Prenota questo spazio</a>
-      </div>
-    </aside>
-
-    <div class="ad-placeholder launch-hidden mb-8 flex items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white text-xs text-slate-400" aria-label="Spazio pubblicitario" data-ad-slot="footer">Spazio pubblicitario</div>
-
     <section aria-labelledby="getting-here-heading" class="mb-10 mt-16 border-t border-slate-200 pt-12">
-      <h2 id="getting-here-heading" class="mb-6 text-2xl font-extrabold text-slate-900 sm:text-3xl">Info Utili · Come Arrivare</h2>
+      <h2 id="getting-here-heading" class="scroll-mt-20 mb-6 text-2xl font-extrabold text-slate-900 sm:text-3xl">Info Utili · Come Arrivare</h2>
       <div id="getting-here-sections" class="space-y-8"></div>
     </section>
 
     <section aria-labelledby="faq-heading" class="mb-10 mt-12 border-t border-slate-200 pt-10">
       <p id="faq-eyebrow" class="text-xs font-bold uppercase tracking-[.18em] text-orange-600">FAQ · Treviso &amp; Villorba</p>
-      <h2 id="faq-heading" class="mt-1 text-2xl font-extrabold text-slate-900">Domande frequenti su partite, concerti e ristoranti</h2>
+      <h2 id="faq-heading" class="scroll-mt-20 mt-1 text-2xl font-extrabold text-slate-900">Domande frequenti su partite, concerti e ristoranti</h2>
       <div id="faq-list" class="mt-5 grid gap-3 md:grid-cols-2"></div>
     </section>
 
+    <aside id="sponsor-section" class="scroll-mt-20 my-10 rounded-3xl bg-slate-900 p-6 text-white sm:p-9">
+      <p id="sponsor-eyebrow" class="text-xs font-bold uppercase tracking-[.2em] text-orange-400">Partner Locale · Pubblicità</p>
+      <div class="mt-3 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <div>
+          <h2 id="sponsor-title" class="text-2xl font-extrabold">Promuovi la tua attività a Treviso e Villorba</h2>
+          <p id="sponsor-copy" class="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Hai un ristorante, bar, hotel o attività locale vicino al Palaverde, Stadio Monigo o Stadio Tenni? Raggiungi tifosi e visitatori direttamente nel calendario eventi.</p>
+        </div>
+        <a id="sponsor-link" href="mailto:info@eventitreviso.com?subject=Collaborazione%20/%20Pubblicit%C3%A0%20Treviso%20Eventi" target="_blank" rel="noopener" class="shrink-0 rounded-xl bg-orange-500 px-5 py-3 text-center text-sm font-extrabold text-white transition hover:bg-orange-600">Contattaci per collaborare →</a>
+      </div>
+    </aside>
+
+    <div class="ad-placeholder launch-hidden mb-8 flex items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white text-xs text-slate-400" aria-label="Spazio pubblicitario" data-ad-slot="footer">Spazio pubblicitario</div>
+
     <footer class="border-t border-slate-200 pt-6 text-sm text-slate-500">
-      <p id="footer-copy">Calendario informativo indipendente. Verifica dettagli e disponibilità presso l'organizzatore ufficiale.</p>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p id="footer-copy">Calendario informativo indipendente. Verifica dettagli e disponibilità presso l'organizzatore ufficiale.</p>
+        <a id="footer-partner-link" href="#sponsor-section" class="font-bold text-slate-700 underline decoration-orange-500 underline-offset-4 hover:text-orange-600">Spazi partner &amp; pubblicità</a>
+      </div>
       <p class="mt-2">Palaverde · Stadio Monigo · Stadio Omobono Tenni — Treviso &amp; Villorba (TV)</p>
     </footer>
   </main>
@@ -168,6 +172,7 @@
         monigo: { id: 'monigo', name: 'Stadio Comunale di Monigo', city: 'Treviso', province: 'Treviso', postalCode: '31100', address: 'Viale Olimpia 4', latitude: 45.68715, longitude: 12.22138, mapUrl: 'https://www.google.com/maps/search/?api=1&query=45.68715,12.22138' },
         tenni: { id: 'tenni', name: 'Stadio Omobono Tenni', city: 'Treviso', province: 'Treviso', postalCode: '31100', address: 'Via Ugo Foscolo 3', latitude: 45.66734, longitude: 12.25478, mapUrl: 'https://www.google.com/maps/search/?api=1&query=45.66734,12.25478' }
       };
+      var defaultSponsorMailto = 'mailto:info@eventitreviso.com?subject=Collaborazione%20/%20Pubblicit%C3%A0%20Treviso%20Eventi';
       var defaultCfg = {
         venue: Object.assign({ timezone: 'Europe/Rome', canonicalUrl: 'https://www.eventitreviso.com' }, fallbackVenues.palaverde),
         venues: fallbackVenues,
@@ -176,7 +181,7 @@
           tickets: { fallbackUrl: 'https://www.google.com/search?q=Treviso+sport+biglietti' },
           hotels: { fallbackUrl: 'https://www.booking.com/searchresults.it.html?ss=Treviso' }
         },
-        sponsor: { title: 'Partner Locale', description: '', cta: 'Prenota questo spazio', url: '#' }
+        sponsor: { title: 'Partner Locale · Pubblicità', description: '', cta: 'Contattaci per collaborare →', url: defaultSponsorMailto }
       };
       var copy = {
         it: {
@@ -188,6 +193,7 @@
           gettingHereMain: 'Info Utili · Come Arrivare',
           navEvents: 'Prossimi eventi',
           navGuide: 'Come Arrivare',
+          navPartner: 'Partner',
           faqEyebrow: 'FAQ · Treviso & Villorba',
           faqHeading: 'Domande frequenti su partite, concerti e ristoranti',
           faqs: [
@@ -213,10 +219,11 @@
             { id: 'concert', label: 'Concerti' }
           ],
           empty: 'Nessun evento in programma per questo mese con questi filtri. Prova il mese successivo o mostra tutta la stagione!',
-          partner: 'Partner Locale',
-          sponsorTitle: 'Promuovi la tua attività',
-          sponsorCopy: 'Raggiungi tifosi e visitatori degli impianti di Treviso e Villorba con uno spazio in evidenza nel calendario.',
-          book: 'Prenota questo spazio',
+          partner: 'Partner Locale · Pubblicità',
+          sponsorTitle: 'Promuovi la tua attività a Treviso e Villorba',
+          sponsorCopy: 'Hai un ristorante, bar, hotel o attività locale vicino al Palaverde, Stadio Monigo o Stadio Tenni? Raggiungi tifosi e visitatori direttamente nel calendario eventi.',
+          book: 'Contattaci per collaborare →',
+          footerPartner: 'Spazi partner & pubblicità',
           footer: "Calendario informativo indipendente. Verifica dettagli e disponibilità presso l'organizzatore ufficiale.",
           buy: 'Acquista Biglietti',
           hotel: 'Hotel in zona',
@@ -253,6 +260,7 @@
           gettingHereMain: 'Venue Guide · Getting Here',
           navEvents: 'Upcoming events',
           navGuide: 'Getting Here',
+          navPartner: 'Advertise',
           faqEyebrow: 'FAQ · Treviso & Villorba',
           faqHeading: 'Frequently asked questions about games, concerts & dining',
           faqs: [
@@ -278,10 +286,11 @@
             { id: 'concert', label: 'Concerts' }
           ],
           empty: 'No events scheduled this month with these filters. Try the next month or show the full season!',
-          partner: 'Local Partner',
-          sponsorTitle: 'Promote your business',
-          sponsorCopy: 'Reach fans and visitors across Treviso and Villorba venues with a featured spot in the calendar.',
-          book: 'Book this spot',
+          partner: 'Local Partner · Advertise',
+          sponsorTitle: 'Promote your business in Treviso & Villorba',
+          sponsorCopy: 'Own a restaurant, bar, hotel, or local business near Palaverde, Stadio Monigo, or Stadio Tenni? Reach fans and visitors directly inside the event guide.',
+          book: 'Partner with us →',
+          footerPartner: 'Advertise & local partnerships',
           footer: 'Independent event guide. Check details and availability with the official organizer.',
           buy: 'Buy tickets',
           hotel: 'Hotels nearby',
@@ -319,6 +328,10 @@
             car: 'Via Guglielmo Marconi 10, Villorba (TV). Uscita A27 Treviso Nord (circa 5 min) o Pontebbana / Strada Ovest. Ampi parcheggi gratuiti direttamente intorno all’arena.',
             transitTitle: 'Mezzi Pubblici',
             transit: 'Autobus MOM dalla stazione di Treviso Centrale verso Villorba / Lancenigo; dalla stazione ferroviaria di Lancenigo circa 15 minuti a piedi.',
+            transitLinks: [
+              { label: 'Orari Trenitalia', url: 'https://www.trenitalia.com/' },
+              { label: 'Bus MOM Treviso', url: 'https://mobilitadimarca.it/' }
+            ],
             doorsTitle: 'Biglietteria & Porte',
             doors: 'Biglietteria aperta 90 minuti prima dell’evento. Consigliato arrivare 45 minuti prima per le partite di cartello.',
             foodTitle: 'Dove Mangiare Vicino',
@@ -335,6 +348,10 @@
             car: 'Via Guglielmo Marconi 10, Villorba (TV). Take the A27 Treviso Nord exit (about 5 mins) or Strada Ovest. Large free parking lots surround the arena.',
             transitTitle: 'Public Transit',
             transit: 'MOM buses run from Treviso Centrale station toward Villorba / Lancenigo; Lancenigo train station is about a 15-minute walk away.',
+            transitLinks: [
+              { label: 'Trenitalia Trains', url: 'https://www.trenitalia.com/en.html' },
+              { label: 'MOM Treviso Buses', url: 'https://mobilitadimarca.it/' }
+            ],
             doorsTitle: 'Box Office & Doors',
             doors: 'Box office opens 90 minutes before tip-off or showtime. Arrive 45 minutes early for big games.',
             foodTitle: 'Where to Eat Nearby',
@@ -353,6 +370,10 @@
             car: 'Viale Olimpia 4, Treviso (quartiere Monigo). Comodo dalla Tangenziale / Strada Ovest. Ampi parcheggi esterni per circa 1.000 vetture lungo Viale Olimpia e aree limitrofe.',
             transitTitle: 'Mezzi Pubblici',
             transit: 'Autobus MOM linee 9, 21, 55 o 112 dalla stazione ferroviaria di Treviso Centrale verso Monigo / Viale delle Nazioni Unite (pochi minuti a piedi dallo stadio).',
+            transitLinks: [
+              { label: 'Bus MOM Treviso', url: 'https://mobilitadimarca.it/' },
+              { label: 'Orari Trenitalia', url: 'https://www.trenitalia.com/' }
+            ],
             doorsTitle: 'Biglietteria & Terzo Tempo',
             doors: 'Cancelli aperti circa 90 minuti prima del calcio d’inizio. Area food interna e classico “Terzo Tempo” nel villaggio ospitalità dopo la partita.',
             foodTitle: 'Dove Mangiare Vicino',
@@ -368,6 +389,10 @@
             car: 'Viale Olimpia 4, Treviso (Monigo district). Easy access via the ring road / Strada Ovest, with dedicated matchday parking for ~1,000 cars along Viale Olimpia.',
             transitTitle: 'Public Transit',
             transit: 'MOM bus lines 9, 21, 55, or 112 run from Treviso Centrale train station toward Monigo / Viale delle Nazioni Unite, a short walk from the gates.',
+            transitLinks: [
+              { label: 'MOM Treviso Buses', url: 'https://mobilitadimarca.it/' },
+              { label: 'Trenitalia Trains', url: 'https://www.trenitalia.com/en.html' }
+            ],
             doorsTitle: 'Box Office & Terzo Tempo',
             doors: 'Gates open roughly 90 minutes before kickoff. Food trucks inside plus the post-match "Terzo Tempo" fan village.',
             foodTitle: 'Where to Eat Nearby',
@@ -385,6 +410,10 @@
             car: 'Via Ugo Foscolo 3, Treviso (appena fuori le mura). Parcheggi disponibili in zona Piazza delle Istituzioni / Appiani e lungo le vie limitrofe.',
             transitTitle: 'Mezzi Pubblici & A Piedi',
             transit: 'A 15–20 minuti a piedi dalla stazione di Treviso Centrale e dal centro storico, oppure autobus urbani MOM linee 1, 7 o 61 con fermata in Via Ugo Foscolo.',
+            transitLinks: [
+              { label: 'Orari Trenitalia', url: 'https://www.trenitalia.com/' },
+              { label: 'Bus MOM Treviso', url: 'https://mobilitadimarca.it/' }
+            ],
             doorsTitle: 'Biglietteria & Porte',
             doors: 'Apertura cancelli generalmente 60–90 minuti prima del match. A pochi passi dalle mura e dal centro storico di Treviso.',
             foodTitle: 'Dove Mangiare Vicino',
@@ -401,6 +430,10 @@
             car: 'Via Ugo Foscolo 3, Treviso (just outside the city walls). Parking available near Piazza delle Istituzioni / Appiani and surrounding streets.',
             transitTitle: 'Public Transit & Walking',
             transit: 'A 15–20 minute walk from Treviso Centrale train station and the historic center, or take MOM city bus lines 1, 7, or 61 stopping right on Via Ugo Foscolo.',
+            transitLinks: [
+              { label: 'Trenitalia Trains', url: 'https://www.trenitalia.com/en.html' },
+              { label: 'MOM Treviso Buses', url: 'https://mobilitadimarca.it/' }
+            ],
             doorsTitle: 'Box Office & Gates',
             doors: 'Gates generally open 60–90 minutes before kickoff. Steps from Treviso’s city walls and historic center.',
             foodTitle: 'Where to Eat Nearby',
@@ -521,6 +554,13 @@
         $('getting-here-sections').innerHTML = venueIds.map(function (vId) {
           var v = resolveVenue({ venueId: vId });
           var info = gettingCopy[vId][lang];
+          var transitLinksHtml = (info.transitLinks || []).length
+            ? '<div class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-slate-100 pt-2.5 text-xs font-bold">' +
+                info.transitLinks.map(function (tl) {
+                  return '<a href="' + escapeHtml(tl.url) + '" target="_blank" rel="noopener" class="text-slate-900 underline decoration-orange-500 underline-offset-2 hover:text-orange-600">' + escapeHtml(tl.label) + ' →</a>';
+                }).join('') +
+              '</div>'
+            : '';
           var foodList = (info.spots || []).map(function (s) {
             return '<li class="border-b border-slate-100 pb-2 last:border-b-0 last:pb-0">' +
               '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" class="font-bold text-slate-900 underline decoration-orange-500 underline-offset-2 hover:text-orange-600">' + escapeHtml(s.name) + ' →</a>' +
@@ -545,6 +585,7 @@
                 '<div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-base text-slate-900" aria-hidden="true">↗</div>' +
                 '<h4 class="text-base font-extrabold text-slate-900">' + escapeHtml(info.transitTitle) + '</h4>' +
                 '<p class="mt-2 text-sm leading-6 text-slate-600">' + escapeHtml(info.transit) + '</p>' +
+                transitLinksHtml +
               '</article>' +
               '<article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">' +
                 '<div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-base text-slate-900" aria-hidden="true">◷</div>' +
@@ -567,6 +608,7 @@
         updateLangSwitchUI();
         var t = copy[lang];
         var sponsor = cfg.sponsor || defaultCfg.sponsor;
+        var sponsorHref = (sponsor.url && sponsor.url !== '#') ? sponsor.url : defaultSponsorMailto;
         $('hero-title').textContent = t.hero;
         $('hero-copy').textContent = t.intro;
         $('eyebrow').textContent = t.eyebrow;
@@ -575,6 +617,7 @@
         $('getting-here-heading').textContent = t.gettingHereMain;
         $('nav-events').textContent = t.navEvents;
         $('nav-guide').textContent = t.navGuide;
+        $('nav-partner').textContent = t.navPartner;
         $('back-to-top-label').textContent = t.backToTop;
         $('back-to-top').setAttribute('aria-label', t.backToTop);
         $('faq-eyebrow').textContent = t.faqEyebrow;
@@ -588,11 +631,12 @@
         $('empty-state').textContent = t.empty;
         $('venue-filter-label').textContent = t.venueLabel;
         $('sport-filter-label').textContent = t.sportLabel;
-        $('sponsor-eyebrow').textContent = sponsor.title || t.partner;
-        $('sponsor-title').textContent = lang === 'it' ? 'Promuovi la tua attività' : 'Promote your business';
+        $('sponsor-eyebrow').textContent = t.partner;
+        $('sponsor-title').textContent = t.sponsorTitle;
         $('sponsor-copy').textContent = localized(sponsor.description) || t.sponsorCopy;
         $('sponsor-link').textContent = localized(sponsor.cta) || t.book;
-        $('sponsor-link').href = sponsor.url || '#';
+        $('sponsor-link').href = sponsorHref;
+        $('footer-partner-link').textContent = t.footerPartner;
         $('footer-copy').textContent = t.footer;
         $('calendar-hint').textContent = t.calendarHint;
         $('month-today').textContent = t.today;
@@ -631,9 +675,11 @@
           var date = keyDate(key);
           var inMonth = date.getUTCMonth() === month;
           var isPastDay = key < today;
-          var dayEvents = events.filter(function (event) {
-            return hasValidDate(event) && dateKey(new Date(event.startDate)) === key && matchesCurrentFilters(event);
-          });
+          var dayEvents = inMonth
+            ? events.filter(function (event) {
+                return hasValidDate(event) && dateKey(new Date(event.startDate)) === key && matchesCurrentFilters(event);
+              })
+            : [];
           var categories = Array.from(new Set(dayEvents.map(eventCategory))).filter(function (c) { return c !== 'all'; });
           var hasEvents = inMonth && dayEvents.length > 0;
           var active = key === selectedDate;
@@ -752,12 +798,11 @@
       function renderSchema(list) {
         var existing = document.getElementById('events-schema');
         if (existing) existing.remove();
-        var upcomingList = (list || []).filter(function (e) { return !isPastEvent(e); });
-        if (!upcomingList.length) return;
+        if (!list || !list.length) return;
 
         var aff = cfg.affiliates || defaultCfg.affiliates;
         var validFromFallback = (cfg && cfg.updatedAt) || new Date().toISOString();
-        var graph = upcomingList.slice(0, 30).map(function (e) {
+        var graph = list.slice(0, 30).map(function (e) {
           var v = resolveVenue(e);
           var cat = eventCategory(e);
           var isConcert = cat === 'concert';
