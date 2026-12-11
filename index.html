@@ -122,7 +122,7 @@
           <h2 id="sponsor-title" class="text-2xl font-extrabold">Promuovi la tua attività a Treviso e Villorba</h2>
           <p id="sponsor-copy" class="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Hai un ristorante, bar, hotel o attività locale vicino al Palaverde, Stadio Monigo o Stadio Tenni? Raggiungi tifosi e visitatori direttamente nel calendario eventi.</p>
         </div>
-        <a id="sponsor-link" href="mailto:info@eventitreviso.com?subject=Collaborazione%20/%20Pubblicit%C3%A0%20Treviso%20Eventi" target="_blank" rel="noopener" class="shrink-0 rounded-xl bg-orange-500 px-5 py-3 text-center text-sm font-extrabold text-white transition hover:bg-orange-600">Contattaci per collaborare →</a>
+        <button id="sponsor-btn" type="button" class="shrink-0 rounded-xl bg-orange-500 px-5 py-3 text-center text-sm font-extrabold text-white transition hover:bg-orange-600">Contattaci per collaborare →</button>
       </div>
     </aside>
 
@@ -131,7 +131,7 @@
     <footer class="border-t border-slate-200 pt-6 text-sm text-slate-500">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <p id="footer-copy">Calendario informativo indipendente. Verifica dettagli e disponibilità presso l'organizzatore ufficiale.</p>
-        <a id="footer-partner-link" href="#sponsor-section" class="font-bold text-slate-700 underline decoration-orange-500 underline-offset-4 hover:text-orange-600">Spazi partner &amp; pubblicità</a>
+        <button id="footer-partner-btn" type="button" class="font-bold text-slate-700 underline decoration-orange-500 underline-offset-4 hover:text-orange-600">Spazi partner &amp; pubblicità</button>
       </div>
       <p class="mt-2">Palaverde · Stadio Monigo · Stadio Omobono Tenni — Treviso &amp; Villorba (TV)</p>
     </footer>
@@ -164,6 +164,44 @@
     </article>
   </dialog>
 
+  <dialog id="partner-dialog" class="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-3xl border-0 bg-white p-0 text-slate-900 shadow-2xl">
+    <div class="p-6 sm:p-8">
+      <div class="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <p id="pmodal-eyebrow" class="text-xs font-bold uppercase tracking-[.18em] text-orange-600">Partner Locale · Pubblicità</p>
+          <h2 id="pmodal-title" class="mt-1 text-2xl font-black text-slate-900">Collabora con Treviso Eventi</h2>
+        </div>
+        <button id="pmodal-close" type="button" class="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-2xl leading-none text-slate-500 hover:bg-slate-100" aria-label="Chiudi">×</button>
+      </div>
+      <p id="pmodal-desc" class="text-sm leading-6 text-slate-600">Lascia i tuoi riferimenti per ricevere informazioni sugli spazi in evidenza per locali, ristoranti e attività a Treviso e Villorba.</p>
+
+      <form id="partner-form" class="mt-5 space-y-4">
+        <input type="hidden" name="access_key" value="3102755b-ff82-4fec-bd22-a0c831317c04">
+        <input type="hidden" name="subject" value="Nuova richiesta Partner / Pubblicità — Treviso Eventi">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+
+        <div>
+          <label id="plabel-name" for="partner-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Nome o Attività *</label>
+          <input id="partner-name" name="name" type="text" required placeholder="Es. Pizzeria Da Marco - Villorba" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label id="plabel-email" for="partner-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Email o Telefono *</label>
+          <input id="partner-email" name="email" type="email" required placeholder="nome@attivita.it" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label id="plabel-msg" for="partner-msg" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Messaggio *</label>
+          <textarea id="partner-msg" name="message" rows="3" required placeholder="Raccontaci brevemente la tua attività e quale impianto ti interessa (Palaverde, Monigo, Tenni)..." class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none"></textarea>
+        </div>
+
+        <p id="partner-status" class="hidden rounded-xl px-3.5 py-2.5 text-sm font-semibold"></p>
+
+        <button id="partner-submit" type="submit" class="w-full rounded-xl bg-orange-600 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-orange-700 disabled:opacity-60">Invia richiesta →</button>
+      </form>
+    </div>
+  </dialog>
+
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
@@ -172,7 +210,6 @@
         monigo: { id: 'monigo', name: 'Stadio Comunale di Monigo', city: 'Treviso', province: 'Treviso', postalCode: '31100', address: 'Viale Olimpia 4', latitude: 45.68715, longitude: 12.22138, mapUrl: 'https://www.google.com/maps/search/?api=1&query=45.68715,12.22138' },
         tenni: { id: 'tenni', name: 'Stadio Omobono Tenni', city: 'Treviso', province: 'Treviso', postalCode: '31100', address: 'Via Ugo Foscolo 3', latitude: 45.66734, longitude: 12.25478, mapUrl: 'https://www.google.com/maps/search/?api=1&query=45.66734,12.25478' }
       };
-      var defaultSponsorMailto = 'mailto:info@eventitreviso.com?subject=Collaborazione%20/%20Pubblicit%C3%A0%20Treviso%20Eventi';
       var defaultCfg = {
         venue: Object.assign({ timezone: 'Europe/Rome', canonicalUrl: 'https://www.eventitreviso.com' }, fallbackVenues.palaverde),
         venues: fallbackVenues,
@@ -181,7 +218,7 @@
           tickets: { fallbackUrl: 'https://www.google.com/search?q=Treviso+sport+biglietti' },
           hotels: { fallbackUrl: 'https://www.booking.com/searchresults.it.html?ss=Treviso' }
         },
-        sponsor: { title: 'Partner Locale · Pubblicità', description: '', cta: 'Contattaci per collaborare →', url: defaultSponsorMailto }
+        sponsor: { title: 'Partner Locale · Pubblicità', description: '', cta: 'Contattaci per collaborare →', url: '#' }
       };
       var copy = {
         it: {
@@ -224,6 +261,19 @@
           sponsorCopy: 'Hai un ristorante, bar, hotel o attività locale vicino al Palaverde, Stadio Monigo o Stadio Tenni? Raggiungi tifosi e visitatori direttamente nel calendario eventi.',
           book: 'Contattaci per collaborare →',
           footerPartner: 'Spazi partner & pubblicità',
+          pmodalEyebrow: 'Partner Locale · Pubblicità',
+          pmodalTitle: 'Collabora con Treviso Eventi',
+          pmodalDesc: 'Lascia i tuoi riferimenti per ricevere informazioni sugli spazi in evidenza per locali, ristoranti e attività a Treviso e Villorba.',
+          plabelName: 'Nome o Attività *',
+          pplaceholderName: 'Es. Pizzeria Da Marco - Villorba',
+          plabelEmail: 'Email *',
+          pplaceholderEmail: 'nome@attivita.it',
+          plabelMsg: 'Messaggio *',
+          pplaceholderMsg: 'Raccontaci brevemente la tua attività e quale impianto ti interessa (Palaverde, Monigo, Tenni)...',
+          psubmit: 'Invia richiesta →',
+          psending: 'Invio in corso...',
+          psuccess: 'Grazie! Messaggio inviato correttamente. Ti risponderemo al più presto.',
+          perror: 'Si è verificato un errore durante l’invio. Riprova tra qualche istante.',
           footer: "Calendario informativo indipendente. Verifica dettagli e disponibilità presso l'organizzatore ufficiale.",
           buy: 'Acquista Biglietti',
           hotel: 'Hotel in zona',
@@ -291,6 +341,19 @@
           sponsorCopy: 'Own a restaurant, bar, hotel, or local business near Palaverde, Stadio Monigo, or Stadio Tenni? Reach fans and visitors directly inside the event guide.',
           book: 'Partner with us →',
           footerPartner: 'Advertise & local partnerships',
+          pmodalEyebrow: 'Local Partner · Advertise',
+          pmodalTitle: 'Partner with Treviso Eventi',
+          pmodalDesc: 'Leave your details to learn about featured placements for restaurants, bars, and businesses in Treviso and Villorba.',
+          plabelName: 'Name or Business *',
+          pplaceholderName: 'e.g. Pizzeria Da Marco - Villorba',
+          plabelEmail: 'Email *',
+          pplaceholderEmail: 'you@business.com',
+          plabelMsg: 'Message *',
+          pplaceholderMsg: 'Tell us briefly about your business and which venue you are interested in (Palaverde, Monigo, Tenni)...',
+          psubmit: 'Send inquiry →',
+          psending: 'Sending...',
+          psuccess: 'Thank you! Your message has been sent and we will reply shortly.',
+          perror: 'Something went wrong while sending. Please try again in a moment.',
           footer: 'Independent event guide. Check details and availability with the official organizer.',
           buy: 'Buy tickets',
           hotel: 'Hotels nearby',
@@ -608,7 +671,6 @@
         updateLangSwitchUI();
         var t = copy[lang];
         var sponsor = cfg.sponsor || defaultCfg.sponsor;
-        var sponsorHref = (sponsor.url && sponsor.url !== '#') ? sponsor.url : defaultSponsorMailto;
         $('hero-title').textContent = t.hero;
         $('hero-copy').textContent = t.intro;
         $('eyebrow').textContent = t.eyebrow;
@@ -634,9 +696,19 @@
         $('sponsor-eyebrow').textContent = t.partner;
         $('sponsor-title').textContent = t.sponsorTitle;
         $('sponsor-copy').textContent = localized(sponsor.description) || t.sponsorCopy;
-        $('sponsor-link').textContent = localized(sponsor.cta) || t.book;
-        $('sponsor-link').href = sponsorHref;
-        $('footer-partner-link').textContent = t.footerPartner;
+        $('sponsor-btn').textContent = localized(sponsor.cta) || t.book;
+        $('footer-partner-btn').textContent = t.footerPartner;
+        $('pmodal-eyebrow').textContent = t.pmodalEyebrow;
+        $('pmodal-title').textContent = t.pmodalTitle;
+        $('pmodal-desc').textContent = t.pmodalDesc;
+        $('plabel-name').textContent = t.plabelName;
+        $('partner-name').placeholder = t.pplaceholderName;
+        $('plabel-email').textContent = t.plabelEmail;
+        $('partner-email').placeholder = t.pplaceholderEmail;
+        $('plabel-msg').textContent = t.plabelMsg;
+        $('partner-msg').placeholder = t.pplaceholderMsg;
+        $('partner-submit').textContent = t.psubmit;
+        $('pmodal-close').setAttribute('aria-label', t.close);
         $('footer-copy').textContent = t.footer;
         $('calendar-hint').textContent = t.calendarHint;
         $('month-today').textContent = t.today;
@@ -961,6 +1033,13 @@
         $('event-dialog').showModal();
       }
 
+      function openPartnerModal() {
+        var status = $('partner-status');
+        status.classList.add('hidden');
+        status.textContent = '';
+        $('partner-dialog').showModal();
+      }
+
       function shiftMonth(amount, scrollToEvents) {
         var target = adjacentMonth(selectedMonth, amount);
         if (target < currentMonthKey()) target = currentMonthKey();
@@ -1003,6 +1082,41 @@
       $('modal-close').addEventListener('click', function () { $('event-dialog').close(); });
       $('event-dialog').addEventListener('close', function () { activeModalEvent = null; });
       $('event-dialog').addEventListener('click', function (ev) { if (ev.target === $('event-dialog')) $('event-dialog').close(); });
+
+      $('sponsor-btn').addEventListener('click', openPartnerModal);
+      $('footer-partner-btn').addEventListener('click', openPartnerModal);
+      $('pmodal-close').addEventListener('click', function () { $('partner-dialog').close(); });
+      $('partner-dialog').addEventListener('click', function (ev) { if (ev.target === $('partner-dialog')) $('partner-dialog').close(); });
+      $('partner-form').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        var t = copy[lang];
+        var btn = $('partner-submit');
+        var status = $('partner-status');
+        btn.disabled = true;
+        btn.textContent = t.psending;
+        status.classList.add('hidden');
+        try {
+          var res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: new FormData($('partner-form'))
+          });
+          var data = await res.json();
+          if (res.ok && data.success) {
+            status.className = 'rounded-xl bg-emerald-50 px-3.5 py-2.5 text-sm font-semibold text-emerald-800';
+            status.textContent = t.psuccess;
+            $('partner-form').reset();
+          } else {
+            throw new Error(data.message || 'Submission error');
+          }
+        } catch (err) {
+          status.className = 'rounded-xl bg-rose-50 px-3.5 py-2.5 text-sm font-semibold text-rose-800';
+          status.textContent = t.perror;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = t.psubmit;
+        }
+      });
+
       window.addEventListener('scroll', function () {
         var scrolled = window.scrollY > 180;
         var showTop = window.scrollY > 450;
