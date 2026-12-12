@@ -154,8 +154,10 @@
       <div class="mt-5 rounded-2xl bg-slate-50 p-4">
         <p id="modal-venue" class="font-bold text-slate-900"></p>
         <p id="modal-address" class="mt-1 text-sm text-slate-600"></p>
-        <a id="modal-map" href="#" target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-bold text-orange-600 underline underline-offset-4 hover:text-orange-700"></a>
-        <a id="modal-standings" href="#" target="_blank" rel="noopener" class="mt-2 ml-4 hidden text-sm font-bold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-orange-600"></a>
+        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <a id="modal-map" href="#" target="_blank" rel="noopener" class="inline-block text-sm font-bold text-orange-600 underline underline-offset-4 hover:text-orange-700"></a>
+          <a id="modal-standings" href="#" target="_blank" rel="noopener" class="hidden text-sm font-bold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-orange-600"></a>
+        </div>
       </div>
       <div class="mt-6 grid gap-3 sm:grid-cols-2">
         <a id="modal-ticket" href="#" target="_blank" rel="sponsored nofollow noopener" class="rounded-xl bg-orange-600 px-4 py-3 text-center text-sm font-extrabold text-white hover:bg-orange-700"></a>
@@ -187,7 +189,7 @@
         </div>
 
         <div>
-          <label id="plabel-email" for="partner-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Email o Telefono *</label>
+          <label id="plabel-email" for="partner-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Email *</label>
           <input id="partner-email" name="email" type="email" required placeholder="nome@attivita.it" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none">
         </div>
 
@@ -510,6 +512,12 @@
             ]
           }
         }
+      };
+      var standingsUrls = {
+        basket: 'https://www.legabasket.it/competizioni/1/serie-a/classifica',
+        volley: 'https://www.legavolleyfemminile.it/classifica/',
+        rugby: 'https://www.unitedrugby.com/standings',
+        calcio: 'https://www.lega-pro.com/'
       };
       var catKey = { all: 'all', basket: 'basket', basketball: 'basket', volley: 'volley', volleyball: 'volley', rugby: 'rugby', calcio: 'calcio', football: 'calcio', soccer: 'calcio', concert: 'concert', concerts: 'concert' };
       var dotClass = { basket: 'bg-blue-400', volley: 'bg-amber-400', rugby: 'bg-emerald-400', calcio: 'bg-sky-400', concert: 'bg-rose-400', all: 'bg-white' };
@@ -1021,18 +1029,13 @@
         $('modal-venue').textContent = event.venue || v.name;
         $('modal-address').textContent = v.address + ', ' + v.postalCode + ' ' + v.city + ' (' + v.province + '), Italia';
         $('modal-map').href = eventMapUrl(event);
-     var standingsUrls = {
-       basket: 'https://www.legabasket.it/competizioni/1/serie-a/classifica',
-       volley: 'https://www.legavolleyfemminile.it/classifica/',
-       rugby: 'https://www.unitedrugby.com/standings',
-       calcio: 'https://www.lega-pro.com/'
-     };
-     var sUrl = standingsUrls[category];
-     $('modal-standings').classList.toggle('hidden', !sUrl);
-     $('modal-standings').classList.toggle('inline-block', !!sUrl);
-     if (sUrl) {
-       $('modal-standings').href = sUrl;
-       $('modal-standings').textContent = t.standings;
+        var sUrl = standingsUrls[category];
+        $('modal-standings').classList.toggle('hidden', !sUrl);
+        $('modal-standings').classList.toggle('inline-block', !!sUrl);
+        if (sUrl) {
+          $('modal-standings').href = sUrl;
+          $('modal-standings').textContent = t.standings;
+        }
         $('modal-ticket').textContent = t.buy + ' →';
         $('modal-ticket').href = ticket;
         $('modal-hotel').textContent = t.hotel;
