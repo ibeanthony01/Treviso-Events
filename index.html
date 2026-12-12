@@ -154,10 +154,7 @@
       <div class="mt-5 rounded-2xl bg-slate-50 p-4">
         <p id="modal-venue" class="font-bold text-slate-900"></p>
         <p id="modal-address" class="mt-1 text-sm text-slate-600"></p>
-        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-          <a id="modal-map" href="#" target="_blank" rel="noopener" class="inline-block text-sm font-bold text-orange-600 underline underline-offset-4 hover:text-orange-700"></a>
-          <a id="modal-standings" href="#" target="_blank" rel="noopener" class="hidden text-sm font-bold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-orange-600"></a>
-        </div>
+        <a id="modal-map" href="#" target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-bold text-orange-600 underline underline-offset-4 hover:text-orange-700"></a>
       </div>
       <div class="mt-6 grid gap-3 sm:grid-cols-2">
         <a id="modal-ticket" href="#" target="_blank" rel="sponsored nofollow noopener" class="rounded-xl bg-orange-600 px-4 py-3 text-center text-sm font-extrabold text-white hover:bg-orange-700"></a>
@@ -240,7 +237,17 @@
             { q: 'Quali eventi ci sono oggi al Palaverde di Villorba?', a: 'Nel calendario aggiornato settimanalmente trovi tutte le prossime partite di Nutribullet Treviso Basket, Prosecco DOC Imoco Volley Conegliano e i concerti al Palaverde di Via Marconi 10, Villorba.' },
             { q: 'Dove mangiare vicino al Palaverde prima o dopo la partita?', a: 'Tra i locali più apprezzati vicino al Palaverde ci sono Ristorante Pizzeria Faville, Pizzamore in Via Roma e Pizzeria Da Renzo a Villorba, tutti facilmente raggiungibili in pochi minuti d’auto.' },
             { q: 'Dove parcheggiare per le partite allo Stadio Monigo e Stadio Tenni?', a: 'Allo Stadio Comunale di Monigo sono disponibili ampi parcheggi lungo Viale Olimpia; per lo Stadio Omobono Tenni si consiglia Piazza delle Istituzioni / Appiani a pochi minuti a piedi.' },
-            { q: 'Dove trovare ristoranti e osterie vicino allo Stadio Monigo e Tenni?', a: 'Vicino a Monigo spicca Osteria Perbacco; vicino allo Stadio Tenni trovi Bar Allo Stadio in Via Ugo Foscolo, Ristorantino L’Invito e la storica Trattoria Toni del Spin in centro a Treviso.' }
+            { q: 'Dove trovare ristoranti e osterie vicino allo Stadio Monigo e Tenni?', a: 'Vicino a Monigo spicca Osteria Perbacco; vicino allo Stadio Tenni trovi Bar Allo Stadio in Via Ugo Foscolo, Ristorantino L’Invito e la storica Trattoria Toni del Spin in centro a Treviso.' },
+            {
+              q: 'Dove posso consultare i risultati e le classifiche dei campionati?',
+              a: 'Questo calendario è dedicato esclusivamente ai prossimi appuntamenti in programma. Puoi consultare i risultati in tempo reale e le classifiche aggiornate sui portali ufficiali delle rispettive leghe:',
+              links: [
+                { label: 'Lega Basket Serie A (Treviso Basket)', url: 'https://www.legabasket.it/competizioni/1/serie-a/classifica' },
+                { label: 'Lega Volley Femminile (Imoco Volley)', url: 'https://www.legavolleyfemminile.it/classifica/' },
+                { label: 'United Rugby Championship (Benetton Rugby)', url: 'https://www.unitedrugby.com/standings' },
+                { label: 'Lega Pro / Serie C (Treviso FBC)', url: 'https://www.lega-pro.com/' }
+              ]
+            }
           ],
           venueLabel: 'Luogo:',
           sportLabel: 'Evento:',
@@ -282,7 +289,6 @@
           hotel: 'Hotel in zona',
           eventMap: 'Mappa →',
           openMap: 'Apri mappa →',
-          standings: 'Risultati e classifica →',
           add: 'Aggiungi al Calendario',
           noDate: 'Data da confermare',
           count: function (n, scopeLabel) {
@@ -321,7 +327,17 @@
             { q: 'What events are on today at Palaverde in Villorba?', a: 'Our weekly updated calendar lists all upcoming home games for Nutribullet Treviso Basket, Prosecco DOC Imoco Volley Conegliano, and concerts at Palaverde (Via Marconi 10, Villorba).' },
             { q: 'Where can I eat near Palaverde before or after a game?', a: 'Top-rated nearby spots include Ristorante Pizzeria Faville, Pizzamore on Via Roma, and Pizzeria Da Renzo in Villorba—all just minutes away with easy parking.' },
             { q: 'Where should I park for matches at Stadio Monigo and Stadio Tenni?', a: 'Stadio Comunale di Monigo offers large matchday parking lots along Viale Olimpia; for Stadio Omobono Tenni, park near Piazza delle Istituzioni / Appiani just a short walk away.' },
-            { q: 'Where are good restaurants and osterie near Stadio Monigo and Tenni?', a: 'Near Monigo, try Osteria Perbacco; near Stadio Tenni, you will find Bar Allo Stadio right on Via Ugo Foscolo, Ristorantino L’Invito, and historic Trattoria Toni del Spin in central Treviso.' }
+            { q: 'Where are good restaurants and osterie near Stadio Monigo and Tenni?', a: 'Near Monigo, try Osteria Perbacco; near Stadio Tenni, you will find Bar Allo Stadio right on Via Ugo Foscolo, Ristorantino L’Invito, and historic Trattoria Toni del Spin in central Treviso.' },
+            {
+              q: 'Where can I check match results and league standings?',
+              a: 'This guide focuses exclusively on upcoming scheduled events. You can check live scores, past results, and current league standings on the official league websites:',
+              links: [
+                { label: 'Lega Basket Serie A (Treviso Basket)', url: 'https://www.legabasket.it/competizioni/1/serie-a/classifica' },
+                { label: 'Lega Volley Femminile (Imoco Volley)', url: 'https://www.legavolleyfemminile.it/classifica/' },
+                { label: 'United Rugby Championship (Benetton Rugby)', url: 'https://www.unitedrugby.com/standings' },
+                { label: 'Lega Pro / Serie C (Treviso FBC)', url: 'https://www.lega-pro.com/' }
+              ]
+            }
           ],
           venueLabel: 'Venue:',
           sportLabel: 'Event:',
@@ -363,7 +379,6 @@
           hotel: 'Hotels nearby',
           eventMap: 'Map →',
           openMap: 'Open map →',
-          standings: 'Scores & standings →',
           add: 'Add to Calendar',
           noDate: 'Date to be confirmed',
           count: function (n, scopeLabel) {
@@ -512,12 +527,6 @@
             ]
           }
         }
-      };
-      var standingsUrls = {
-        basket: 'https://www.legabasket.it/competizioni/1/serie-a/classifica',
-        volley: 'https://www.legavolleyfemminile.it/classifica/',
-        rugby: 'https://www.unitedrugby.com/standings',
-        calcio: 'https://www.lega-pro.com/'
       };
       var catKey = { all: 'all', basket: 'basket', basketball: 'basket', volley: 'volley', volleyball: 'volley', rugby: 'rugby', calcio: 'calcio', football: 'calcio', soccer: 'calcio', concert: 'concert', concerts: 'concert' };
       var dotClass = { basket: 'bg-blue-400', volley: 'bg-amber-400', rugby: 'bg-emerald-400', calcio: 'bg-sky-400', concert: 'bg-rose-400', all: 'bg-white' };
@@ -696,9 +705,15 @@
         $('faq-eyebrow').textContent = t.faqEyebrow;
         $('faq-heading').textContent = t.faqHeading;
         $('faq-list').innerHTML = t.faqs.map(function (item) {
+          var linksHtml = (item.links && item.links.length)
+            ? '<ul class="mt-2.5 space-y-1.5 text-sm font-bold">' + item.links.map(function (lnk) {
+                return '<li><a href="' + escapeHtml(lnk.url) + '" target="_blank" rel="noopener" class="text-slate-900 underline decoration-orange-500 underline-offset-4 hover:text-orange-600">' + escapeHtml(lnk.label) + ' →</a></li>';
+              }).join('') + '</ul>'
+            : '';
           return '<details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">' +
             '<summary class="cursor-pointer font-bold text-slate-900">' + escapeHtml(item.q) + '</summary>' +
             '<p class="mt-2 text-sm leading-6 text-slate-600">' + escapeHtml(item.a) + '</p>' +
+            linksHtml +
           '</details>';
         }).join('');
         $('empty-state').textContent = t.empty;
@@ -1029,13 +1044,6 @@
         $('modal-venue').textContent = event.venue || v.name;
         $('modal-address').textContent = v.address + ', ' + v.postalCode + ' ' + v.city + ' (' + v.province + '), Italia';
         $('modal-map').href = eventMapUrl(event);
-        var sUrl = standingsUrls[category];
-        $('modal-standings').classList.toggle('hidden', !sUrl);
-        $('modal-standings').classList.toggle('inline-block', !!sUrl);
-        if (sUrl) {
-          $('modal-standings').href = sUrl;
-          $('modal-standings').textContent = t.standings;
-        }
         $('modal-ticket').textContent = t.buy + ' →';
         $('modal-ticket').href = ticket;
         $('modal-hotel').textContent = t.hotel;
