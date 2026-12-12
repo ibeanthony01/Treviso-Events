@@ -1021,6 +1021,18 @@
         $('modal-venue').textContent = event.venue || v.name;
         $('modal-address').textContent = v.address + ', ' + v.postalCode + ' ' + v.city + ' (' + v.province + '), Italia';
         $('modal-map').href = eventMapUrl(event);
+     var standingsUrls = {
+       basket: 'https://www.legabasket.it/competizioni/1/serie-a/classifica',
+       volley: 'https://www.legavolleyfemminile.it/classifica/',
+       rugby: 'https://www.unitedrugby.com/standings',
+       calcio: 'https://www.lega-pro.com/'
+     };
+     var sUrl = standingsUrls[category];
+     $('modal-standings').classList.toggle('hidden', !sUrl);
+     $('modal-standings').classList.toggle('inline-block', !!sUrl);
+     if (sUrl) {
+       $('modal-standings').href = sUrl;
+       $('modal-standings').textContent = t.standings;
         $('modal-ticket').textContent = t.buy + ' →';
         $('modal-ticket').href = ticket;
         $('modal-hotel').textContent = t.hotel;
