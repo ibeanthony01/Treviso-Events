@@ -1,45 +1,6 @@
 {
-  "updatedAt": "2026-12-21T12:33:08.699715+00:00",
+  "updatedAt": "2026-12-28T13:51:35.982773+00:00",
   "events": [
-    {
-      "title": "Prosecco DOC A.Carraro Imoco Volley vs Omag-Mt San Giovanni In M.No",
-      "startDate": "2026-12-23T20:30:00+01:00",
-      "description": "Coppa Italia",
-      "category": "volley",
-      "venueId": "palaverde",
-      "venue": "Palaverde",
-      "location": "Villorba, Treviso",
-      "latitude": 45.72421,
-      "longitude": 12.26254,
-      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
-      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
-    },
-    {
-      "title": "Prosecco DOC A.Carraro Imoco Volley vs Cda Volley Talmassons",
-      "startDate": "2026-12-26T17:00:00+01:00",
-      "description": "Campionato A1",
-      "category": "volley",
-      "venueId": "palaverde",
-      "venue": "Palaverde",
-      "location": "Villorba, Treviso",
-      "latitude": 45.72421,
-      "longitude": 12.26254,
-      "ticketUrl": "https://www.vivaticket.com/it/search?q=Imoco%20Volley",
-      "sourceUrl": "https://imocovolley.it/calendar/calendario-incontri-2026-27/"
-    },
-    {
-      "title": "Benetton Rugby vs Zebre Parma",
-      "startDate": "2026-12-27T14:30:00+01:00",
-      "description": "United Rugby Championship",
-      "category": "rugby",
-      "venueId": "monigo",
-      "venue": "Stadio Comunale di Monigo",
-      "location": "Treviso, Treviso",
-      "latitude": 45.68715,
-      "longitude": 12.22138,
-      "ticketUrl": "https://benettonrugby.it/tickets/biglietti-partite/",
-      "sourceUrl": "https://benettonrugby.it/calendario/prima-squadra-maschile/"
-    },
     {
       "title": "Treviso FBC vs Trento",
       "startDate": "2027-01-03T17:30:00+01:00",
